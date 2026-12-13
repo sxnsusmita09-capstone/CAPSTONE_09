@@ -151,3 +151,74 @@ All datasets are synthetically generated using
 `data/generate_data.py` with random seed 2026.
 
 The datasets do not contain actual customer information.
+
+## Data Preprocessing and Feature Engineering
+
+The raw synthetic order dataset was processed through
+a reproducible data preprocessing pipeline.
+
+### Preprocessing Summary
+
+| Metric | Result |
+|---|---:|
+| Raw order records | 12,400 |
+| Duplicate records removed | 400 |
+| Final unique orders | 12,000 |
+| Original columns | 16 |
+| Final columns | 33 |
+| Missing timestamps | 0 |
+| Duplicate records remaining | 0 |
+| Infinite numerical values | 0 |
+
+### Preprocessing Pipeline
+
+1. Data quality assessment
+2. Duplicate removal
+3. Timestamp standardization
+4. Data type correction
+5. Data cleaning
+6. Missing-value and invalid-value indicators
+7. Feature engineering
+8. Final dataset validation
+
+### Reproduce the Pipeline
+
+Run the following commands from the repository root:
+
+```bash
+python src/data_quality.py
+python src/data_preprocessing.py
+python src/data_cleaning.py
+python src/feature_engineering.py
+```
+
+### Processed Datasets
+
+- `data/processed/orders_deduplicated.csv`
+- `data/processed/orders_cleaned.csv`
+- `data/processed/orders_features.csv`
+
+The original raw datasets are preserved separately.
+
+Missing numerical values are retained for model-specific
+preprocessing. Imputation will be fitted on training
+data only to prevent data leakage.
+
+### Documentation and Reports
+
+- [Data Preprocessing Documentation](docs/data_preprocessing.md)
+- [Data Quality Report](reports/data_quality_report.txt)
+
+### Project Status
+
+- [x] Data generation
+- [x] Data quality assessment
+- [x] Data preprocessing
+- [x] Data cleaning
+- [x] Feature engineering
+- [x] Final dataset validation
+- [x] Preprocessing documentation
+- [ ] Exploratory data analysis
+- [ ] Machine learning model development
+- [ ] Model evaluation
+- [ ] Deployment
