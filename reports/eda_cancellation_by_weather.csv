@@ -1,0 +1,5 @@
+weather,total_orders,valid_outcomes,cancelled_orders,cancellation_rate
+clear,8266,8266,492,5.95
+heavy_rain,940,940,136,14.47
+rain,2554,2554,145,5.68
+unknown,240,240,11,4.58

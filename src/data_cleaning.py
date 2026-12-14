@@ -66,6 +66,31 @@ df["order_ts"] = pd.to_datetime(
     df["order_ts"], errors="coerce"
 )
 
+# --------------------------------------------------
+# Standardize city names
+# --------------------------------------------------
+
+print("\nCity distribution before standardization:")
+print(df["city"].value_counts(dropna=False))
+
+df["city"] = (
+    df["city"]
+    .astype("string")
+    .str.strip()
+    .str.lower()
+    .str.replace(r"\s+", " ", regex=True)
+    .replace({"bangalore": "bengaluru"})
+    .str.title()
+)
+
+print("\nCity distribution after standardization:")
+print(df["city"].value_counts(dropna=False))
+
+print("Unique cities:", df["city"].nunique())
+
+print("City name standardization completed.")
+
+
 # Display remaining missing values
 print("\nRemaining missing values:")
 print(df.isna().sum().to_string())

@@ -1,0 +1,6 @@
+city,total_orders,average_order_value,average_delivery_time,average_distance,cancelled_orders,cancellation_rate,total_non_cancelled_order_value,order_share_percentage
+Mumbai,2652,1110.14,54.0,4.23,196,7.39,2729294.0,22.1
+Pune,2443,1014.72,54.22,4.24,162,6.63,2322564.0,20.36
+Bengaluru,2416,992.16,54.02,4.18,157,6.5,2248548.0,20.13
+Delhi,2319,1062.25,53.61,4.1,132,5.69,2288611.0,19.32
+Hyderabad,2170,892.65,53.41,4.09,137,6.31,1782970.0,18.08

@@ -1,4 +1,4 @@
-# CAPSTONE_09
+﻿# CAPSTONE_09
 Zomato order intelligence platform
 
 # CAPSTONE_09: Zomato Order Intelligence Platform
@@ -50,20 +50,6 @@ Python script with random seed 2026.
 Run from the repository root:
 
 `python data/generate_data.py`
-
-## Project Status
-
-- [x] Repository setup
-- [x] Environment setup
-- [x] Synthetic data generation
-- [x] Initial dataset inspection
-- [ ] Data preprocessing
-- [ ] Model development
-- [ ] Model evaluation
-- [ ] Application development
-- [ ] Final documentation
-
-
 
 ## Data Dictionary
 
@@ -207,18 +193,82 @@ data only to prevent data leakage.
 ### Documentation and Reports
 
 - [Data Preprocessing Documentation](docs/data_preprocessing.md)
-- [Data Quality Report](reports/data_quality_report.txt)
+- [Data Quality Report](reports/data_quality_report.txt)- [Exploratory Data Analysis](docs/exploratory_data_analysis.md)
+- [Business Insights and Recommendations](docs/business_insights.md)
 
-### Project Status
+## Exploratory Data Analysis (EDA)
 
+Exploratory Data Analysis was performed on 12,000
+synthetic food delivery orders across five Indian
+cities from January to April 2026.
+
+### Analysis Performed
+
+- Numerical and categorical data analysis
+- Univariate analysis
+- Bivariate analysis
+- Daily, hourly and monthly trend analysis
+- City-wise performance analysis
+- Delivery time analysis
+- Cancellation risk analysis
+- Pearson correlation analysis
+- Business insights and recommendations
+
+### Key Findings
+
+| Metric | Value |
+|---|---:|
+| Total orders | 12,000 |
+| Unique cities | 5 |
+| Cancelled orders | 784 |
+| Cancellation rate | 6.53% |
+| Average order value | INR 1,018.38 |
+| Average delivery time | 53.87 minutes |
+| Average delivery distance | 4.17 km |
+| Average preparation time | 18.21 minutes |
+| Non-cancelled order value | INR 11,371,987 |
+
+Delivery distance showed the strongest observed
+correlation with delivery time (r = 0.800).
+
+### EDA Deliverables
+
+- Analysis script: `src/exploratory_data_analysis.py`
+- Summary reports: `reports/`
+- Visualizations: `reports/figures/`
+- EDA documentation: `docs/exploratory_data_analysis.md`
+- Business insights: `docs/business_insights.md`
+
+### Reproduce the Analysis
+
+Run the following command from the repository root:
+
+    python src/exploratory_data_analysis.py
+
+### Correlation Heatmap
+
+![Correlation Heatmap](reports/figures/correlation_heatmap.png)
+
+All findings are based on synthetic data and do not
+represent actual Zomato operational performance.
+
+## Project Status
+
+- [x] Environment setup
 - [x] Data generation
+- [x] Initial dataset inspection
 - [x] Data quality assessment
 - [x] Data preprocessing
 - [x] Data cleaning
 - [x] Feature engineering
 - [x] Final dataset validation
 - [x] Preprocessing documentation
-- [ ] Exploratory data analysis
+- [x] Exploratory data analysis
+- [x] EDA visualizations and reports
+- [x] EDA documentation
+- [x] Business insights and recommendations
 - [ ] Machine learning model development
 - [ ] Model evaluation
+- [ ] Application development
 - [ ] Deployment
+- [ ] Final documentation
