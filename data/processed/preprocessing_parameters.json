@@ -1,0 +1,28 @@
+{
+    "random_state": 42,
+    "test_size": 0.2,
+    "stratify": "cancelled",
+    "medians": {
+        "items": 4.0,
+        "distance_km": 3.54,
+        "prep_time_min": 18.2,
+        "rider_load": 2.0,
+        "order_value_inr": 713.0
+    },
+    "weather_mode": "clear",
+    "iqr_lower_fences": {
+        "items": -2.5,
+        "distance_km": -2.954999999999999,
+        "prep_time_min": 1.700000000000001,
+        "rider_load": -2.0,
+        "order_value_inr": -576.0
+    },
+    "iqr_upper_fences": {
+        "items": 9.5,
+        "distance_km": 10.604999999999999,
+        "prep_time_min": 34.5,
+        "rider_load": 6.0,
+        "order_value_inr": 2048.0
+    },
+    "outlier_treatment": "flag_only"
+}
