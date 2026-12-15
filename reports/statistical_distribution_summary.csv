@@ -1,0 +1,8 @@
+feature,mean,median,skewness,excess_kurtosis,distribution_shape,kurtosis_type
+items,3.798125,4.0,6.290407335526636,53.08927205716904,Strongly right-skewed,Leptokurtic
+order_value_inr,1028.3726041666666,713.0,10.249613892726591,111.33466087497993,Strongly right-skewed,Leptokurtic
+distance_km,4.119758333333333,3.54,1.3336970957276364,2.4302661049345553,Strongly right-skewed,Leptokurtic
+prep_time_min,18.169489583333334,18.2,0.1187069092073707,-0.03068950647535489,Approximately symmetric,Approximately mesokurtic
+rider_load,2.004375,2.0,0.6975820027052105,0.4560701937014517,Moderately right-skewed,Approximately mesokurtic
+delivery_time_min,53.751416666666664,52.0,0.7266488620627906,0.8197064950516336,Moderately right-skewed,Leptokurtic
+value_per_item,223.24198424215166,215.66666666666666,5.472056534635653,53.33985193717953,Strongly right-skewed,Leptokurtic
