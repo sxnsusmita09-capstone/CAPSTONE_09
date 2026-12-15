@@ -174,3 +174,36 @@ and subsequent model-specific preprocessing.
 Remaining missing values will be handled according
 to the requirements of individual machine learning
 tasks.
+## Reusable Data Cleaning Function
+
+A reusable data cleaning module was implemented in
+`src/cleaning.py` using the function `clean_orders(df)`.
+
+### Purpose
+
+- Improve code modularity and reusability.
+- Separate data cleaning logic from file input and output.
+- Support consistent preprocessing across future workflows.
+- Preserve the existing data cleaning results.
+
+### Functional Equivalence Validation
+
+The reusable cleaning function was tested against the
+existing cleaned dataset.
+
+| Validation criterion | Result |
+|---|---|
+| Original dataset shape | (12000, 24) |
+| Reusable function output shape | (12000, 24) |
+| Column names and order | Matched |
+| Data values | Matched |
+| Missing values | Matched |
+| Functional equivalence test | PASS |
+
+Validation was performed using
+`pandas.testing.assert_frame_equal()` with
+`check_dtype=False` after timestamp normalization.
+
+The reusable cleaning function successfully reproduced
+the existing cleaned dataset under these comparison
+settings without modifying the original data files.
