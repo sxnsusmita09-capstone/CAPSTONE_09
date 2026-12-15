@@ -1,0 +1,14 @@
+test,measure,value
+Welch t-test,Mean difference (minutes),13.63664882696279
+Welch t-test,Pooled standard deviation,13.811010884520455
+Welch t-test,Cohen d,0.9873751415435426
+Welch t-test,Hedges g,0.9872767418682733
+Welch t-test,Mean difference 95% CI lower,12.61598331228882
+Welch t-test,Mean difference 95% CI upper,14.657314341636761
+One-way ANOVA,Eta squared,0.07959721535969956
+One-way ANOVA,Omega squared,0.07939779017303183
+One-way ANOVA,Cohen f,0.2940762659907756
+One-way ANOVA,Explained variance (%),7.9597215359699565
+Chi-square independence,Cramers V,0.08880387687985425
+Mann-Whitney U,Median difference (INR),10.5
+Mann-Whitney U,Rank-biserial correlation,0.012959295970617735

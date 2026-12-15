@@ -252,6 +252,91 @@ Run the following command from the repository root:
 All findings are based on synthetic data and do not
 represent actual Zomato operational performance.
 
+
+## Task 8: Hypothesis Testing and Statistical Inference
+
+Statistical hypothesis testing was performed on the merged
+training dataset containing 9,600 observations, using a
+significance level of 0.05 and a confidence level of 95%.
+
+### Statistical Methods
+
+- Shapiro-Wilk normality test
+- Levene's test for equality of variances
+- Welch's independent samples t-test
+- One-way ANOVA
+- Tukey HSD post-hoc comparisons
+- Chi-square test of independence
+- Mann-Whitney U test
+- Effect size estimation and confidence intervals
+
+### Hypothesis Testing Results
+
+| Statistical Test | Comparison | P-value | Decision |
+|---|---|---:|---|
+| Welch's t-test | Heavy rain vs clear weather delivery time | 8.508136e-114 | Reject H0 |
+| One-way ANOVA | Delivery time across weather groups | 1.406268e-173 | Reject H0 |
+| Chi-square test | Weather vs order cancellation | 3.634711e-17 | Reject H0 |
+| Mann-Whitney U | Promotional vs non-promotional order value | 0.314142 | Fail to reject H0 |
+
+### Key Statistical Findings
+
+- Heavy rain was associated with an average delivery delay
+  of 13.64 minutes compared with clear weather.
+- Cohen's d of 0.9874 indicated a large standardized
+  difference in delivery time.
+- Weather groups accounted for approximately 7.96% of the
+  observed variance in delivery time.
+- Tukey HSD identified significant differences between
+  all three weather groups.
+- Order cancellation rates were 5.87% during clear weather,
+  5.98% during rain and 14.09% during heavy rain.
+- Cramer's V of 0.0888 indicated a weak association between
+  weather and order cancellation.
+- Promotional orders had a median order value of INR 719.50,
+  compared with INR 709.00 for non-promotional orders.
+- The Mann-Whitney U test did not identify a statistically
+  significant difference between the order value distributions.
+
+### Generated Reports
+
+| File | Description |
+|---|---|
+| `reports/hypothesis_assumption_checks.csv` | Statistical assumption checks |
+| `reports/hypothesis_cancellation_summary.csv` | Weather-wise cancellation rates |
+| `reports/hypothesis_chi_square_expected.csv` | Expected frequencies |
+| `reports/hypothesis_effect_sizes.csv` | Effect sizes and confidence intervals |
+| `reports/hypothesis_promotion_summary.csv` | Promotion-wise order value statistics |
+| `reports/hypothesis_test_results.csv` | Hypothesis testing results |
+| `reports/hypothesis_tukey_posthoc.csv` | Pairwise post-hoc comparisons |
+| `reports/hypothesis_weather_summary.csv` | Weather-wise delivery statistics |
+
+### Execution
+
+Run from the repository root:
+
+```bash
+python src/hypothesis_testing.py
+```
+
+### Detailed Documentation
+
+- [Hypothesis Testing Python Script](src/hypothesis_testing.py)
+- [Hypothesis Testing and Statistical Inference Report](reports/hypothesis_testing.md)
+
+### Business Implications
+
+- Incorporate weather conditions into delivery time prediction.
+- Improve delivery resource allocation during heavy rain.
+- Develop weather-aware cancellation risk monitoring.
+- Evaluate promotional effectiveness using additional business metrics.
+
+The findings provide a statistical foundation for subsequent
+feature selection, predictive modelling and operational planning.
+The results are based on synthetic training data and represent
+statistical associations rather than established causal effects.
+
+
 ## Project Status
 
 - [x] Environment setup
@@ -267,6 +352,12 @@ represent actual Zomato operational performance.
 - [x] EDA visualizations and reports
 - [x] EDA documentation
 - [x] Business insights and recommendations
+- [x] Statistical analysis
+- [x] Hypothesis testing and statistical inference
+- [x] Statistical assumption checks
+- [x] Effect size estimation and confidence intervals
+- [x] Post-hoc pairwise comparisons
+- [x] Hypothesis testing reports and documentation
 - [ ] Machine learning model development
 - [ ] Model evaluation
 - [ ] Application development

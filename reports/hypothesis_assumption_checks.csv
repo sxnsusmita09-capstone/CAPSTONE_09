@@ -1,0 +1,12 @@
+test,variable_or_group,total_observations,sample_size,statistic,p_value,decision,interpretation
+Shapiro-Wilk,Delivery time - overall,9600,5000,0.9733682096127058,1.4990369338658392e-29,Reject H0,Evidence of non-normality
+Shapiro-Wilk,Order value - overall,9600,5000,0.1639028309542368,1.1659257023824195e-91,Reject H0,Evidence of non-normality
+Shapiro-Wilk,Delivery time - clear,6783,5000,0.9689456892290624,1.4451200411286145e-31,Reject H0,Evidence of non-normality
+Shapiro-Wilk,Delivery time - rain,2072,2072,0.9699540453737955,2.089958146345032e-20,Reject H0,Evidence of non-normality
+Shapiro-Wilk,Delivery time - heavy rain,745,745,0.9703336300967961,3.7540580989158e-11,Reject H0,Evidence of non-normality
+Shapiro-Wilk,Order value - no promotion,6732,5000,0.1686681620088337,1.5811454106341824e-91,Reject H0,Evidence of non-normality
+Shapiro-Wilk,Order value - promotion,2868,2868,0.17301888419540348,1.9086663283698184e-77,Reject H0,Evidence of non-normality
+Levene,Delivery time - clear vs heavy rain,7528,7528,0.290000749800235,0.5902359763922913,Fail to reject H0,Equal variances not rejected
+Levene,Delivery time - all weather groups,9600,9600,0.2884617313334963,0.7494219812564322,Fail to reject H0,Equal variances not rejected
+Levene,Order value - promotion groups,9600,9600,1.2642383191134783,0.26087847558211463,Fail to reject H0,Equal variances not rejected
+Chi-square expected frequency,Weather vs cancellation,9600,9600,48.6578125,,Satisfied,Minimum expected frequency

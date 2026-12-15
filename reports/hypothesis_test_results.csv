@@ -1,0 +1,5 @@
+test,comparison,statistic,p_value,degrees_of_freedom,observations,decision
+Welch t-test,Heavy rain vs clear delivery time,26.220440507695525,8.508136428262771e-114,926.5586343070278,7528,Reject H0
+One-way ANOVA,Delivery time across weather groups,414.97835977624266,1.4062677549919408e-173,"2, 9597",9600,Reject H0
+Chi-square independence,Weather vs order cancellation,75.70683406936618,3.63471079356727e-17,2,9600,Reject H0
+Mann-Whitney U,Promotion vs no promotion order value,9778793.0,0.3141415960371464,,9600,Fail to reject H0
