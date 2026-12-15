@@ -1,0 +1,29 @@
+dataset,metric,numpy_result,pandas_result,absolute_difference,tolerance,status
+Training,Promotional order count,2868.0,2868.0,0.0,1e-06,PASS
+Training,Cancelled order count,627.0,627.0,0.0,1e-06,PASS
+Training,Overall cancellation rate,0.0653125,0.0653125,0.0,1e-06,PASS
+Training,Mean promotional order value,1076.034170153417,1076.034170153417,0.0,1e-06,PASS
+Training,Promotional cancellation rate,0.04358437935843794,0.04358437935843794,0.0,1e-06,PASS
+Training,Mean delivery time - clear,50.89996867658576,50.89996867658576,0.0,1e-06,PASS
+Training,Mean delivery time - rain,56.793480492813146,56.793480492813146,0.0,1e-06,PASS
+Training,Mean delivery time - heavy_rain,63.897968750000004,63.897968750000004,0.0,1e-06,PASS
+Training,Cancelled promotional orders,125.0,125.0,0.0,1e-06,PASS
+Training,Cancellation rate - Bengaluru,0.06741573033707865,0.06741573033707865,0.0,1e-06,PASS
+Training,Cancellation rate - Delhi,0.05603448275862069,0.05603448275862069,0.0,1e-06,PASS
+Training,Cancellation rate - Hyderabad,0.06352941176470588,0.06352941176470588,0.0,1e-06,PASS
+Training,Cancellation rate - Mumbai,0.07355021216407355,0.07355021216407355,0.0,1e-06,PASS
+Training,Cancellation rate - Pune,0.06463104325699745,0.06463104325699745,0.0,1e-06,PASS
+Testing,Promotional order count,717.0,717.0,0.0,1e-06,PASS
+Testing,Cancelled order count,157.0,157.0,0.0,1e-06,PASS
+Testing,Overall cancellation rate,0.06541666666666666,0.06541666666666666,0.0,1e-06,PASS
+Testing,Mean promotional order value,1114.2538354253836,1114.2538354253836,0.0,1e-06,PASS
+Testing,Promotional cancellation rate,0.03626220362622036,0.03626220362622036,0.0,1e-06,PASS
+Testing,Mean delivery time - clear,51.48164400494438,51.48164400494438,0.0,1e-06,PASS
+Testing,Mean delivery time - rain,56.668112798264644,56.668112798264644,0.0,1e-06,PASS
+Testing,Mean delivery time - heavy_rain,65.93780487804878,65.93780487804878,0.0,1e-06,PASS
+Testing,Cancelled promotional orders,26.0,26.0,0.0,1e-06,PASS
+Testing,Cancellation rate - Bengaluru,0.05458515283842795,0.05458515283842795,0.0,1e-06,PASS
+Testing,Cancellation rate - Delhi,0.06047516198704104,0.06047516198704104,0.0,1e-06,PASS
+Testing,Cancellation rate - Hyderabad,0.06170212765957447,0.06170212765957447,0.0,1e-06,PASS
+Testing,Cancellation rate - Mumbai,0.07532956685499058,0.07532956685499058,0.0,1e-06,PASS
+Testing,Cancellation rate - Pune,0.07322175732217573,0.07322175732217573,0.0,1e-06,PASS
