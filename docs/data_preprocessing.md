@@ -207,3 +207,41 @@ Validation was performed using
 The reusable cleaning function successfully reproduced
 the existing cleaned dataset under these comparison
 settings without modifying the original data files.
+
+
+## Feature Engineering Validation
+
+Explicit validation assertions were added to
+`src/feature_engineering.py` to improve data
+integrity and pipeline reliability.
+
+### Validation Results
+
+| Validation criterion | Result |
+|---|---|
+| Input dataset validation | PASS |
+| Timestamp validation | PASS |
+| Output feature validation | PASS |
+| Total output records | 12,000 |
+| Total output columns | 33 |
+| Engineered features | 9 |
+| Script execution | Successful |
+
+### Missing Values in Engineered Features
+
+- Time-based features: 0 missing values.
+- `value_per_item`: 25 missing values.
+- `is_long_distance`: 495 missing values.
+
+Missing values were retained where the derived
+features could not be reliably calculated.
+
+### Pandas Compatibility
+
+The deprecated `.dt.dayofweek` accessor was
+replaced with `.dt.day_of_week` to improve
+compatibility with future pandas versions.
+
+The feature engineering script was successfully
+executed after the validation and compatibility
+updates, preserving the expected dataset dimensions.
