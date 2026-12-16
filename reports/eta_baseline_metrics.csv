@@ -1,0 +1,3 @@
+model,dataset,n_samples,baseline_prediction_min,MAE,RMSE,R2
+Mean Baseline,Training,9600,53.751417,11.319681,14.417368,0.000000
+Mean Baseline,Testing,2400,53.751417,11.779823,15.279584,-0.001476
