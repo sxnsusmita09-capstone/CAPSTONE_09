@@ -515,3 +515,220 @@ if __name__ == "__main__":
 
     print("\nRegression model comparison CSV saved successfully.")
     print(f"Comparison file: {comparison_path}")
+
+
+    # Residual analysis for all regression models
+    residual_sets = {
+        ("Mean Baseline", "Training"):
+            np.asarray(y_train) - np.asarray(train_pred),
+
+        ("Mean Baseline", "Testing"):
+            np.asarray(y_test) - np.asarray(test_pred),
+
+        ("Linear Regression", "Training"):
+            np.asarray(y_train) - np.asarray(linear_train_pred),
+
+        ("Linear Regression", "Testing"):
+            np.asarray(y_test) - np.asarray(linear_test_pred),
+
+        ("kNN Regression (K=5)", "Training"):
+            np.asarray(y_train) - np.asarray(knn_train_pred),
+
+        ("kNN Regression (K=5)", "Testing"):
+            np.asarray(y_test) - np.asarray(knn_test_pred),
+    }
+
+        # Validate residual arrays
+    assert len(residual_sets) == 6
+
+    for (model_name, dataset_name), residuals in residual_sets.items():
+
+        expected_size = (
+            len(y_train)
+            if dataset_name == "Training"
+            else len(y_test)
+        )
+
+        assert residuals.ndim == 1, (
+            f"Invalid residual dimensions: {model_name}, {dataset_name}"
+        )
+
+        assert len(residuals) == expected_size, (
+            f"Residual count mismatch: {model_name}, {dataset_name}"
+        )
+
+        assert np.isfinite(residuals).all(), (
+            f"Non-finite residuals: {model_name}, {dataset_name}"
+        )
+
+    print("\nAll six residual arrays validated successfully.")
+
+        # Calculate residual summary statistics
+    residual_summary_rows = []
+
+    for (model_name, dataset_name), residuals in residual_sets.items():
+
+        residual_summary_rows.append({
+            "Model": model_name,
+            "Dataset": dataset_name,
+            "Samples": len(residuals),
+            "Mean Residual": np.mean(residuals),
+            "Median Residual": np.median(residuals),
+            "Residual Std": np.std(residuals, ddof=0),
+            "Minimum Residual": np.min(residuals),
+            "Maximum Residual": np.max(residuals),
+            "MAE": np.mean(np.abs(residuals)),
+            "RMSE": np.sqrt(np.mean(residuals ** 2)),
+            "Underprediction (%)": np.mean(residuals > 0) * 100,
+            "Overprediction (%)": np.mean(residuals < 0) * 100,
+            "Exact Prediction (%)": np.mean(residuals == 0) * 100,
+        })
+
+    residual_summary_df = pd.DataFrame(residual_summary_rows)
+
+    print("\nResidual Summary Statistics:")
+    print(residual_summary_df.round(6).to_string(index=False))
+
+        # Validate residual summary statistics
+    assert residual_summary_df.shape == (6, 13)
+
+    assert not residual_summary_df.isna().any().any()
+
+    assert not residual_summary_df.duplicated(
+        subset=["Model", "Dataset"]
+    ).any()
+
+    numeric_summary = residual_summary_df.select_dtypes(
+        include=[np.number]
+    )
+
+    assert np.isfinite(numeric_summary.to_numpy()).all()
+
+    assert (residual_summary_df["MAE"] >= 0).all()
+
+    assert (
+        residual_summary_df["RMSE"]
+        >= residual_summary_df["MAE"] - 1e-9
+    ).all()
+
+    percentage_columns = [
+        "Underprediction (%)",
+        "Overprediction (%)",
+        "Exact Prediction (%)",
+    ]
+
+    assert (
+        residual_summary_df[percentage_columns] >= 0
+    ).all().all()
+
+    assert (
+        residual_summary_df[percentage_columns] <= 100
+    ).all().all()
+
+    assert np.allclose(
+        residual_summary_df[percentage_columns].sum(axis=1),
+        100.0,
+        rtol=0,
+        atol=1e-8,
+    )
+
+    print("\nResidual summary statistics validated successfully.")
+
+        # Comparative residual visualization
+    figures_dir = ROOT / "reports" / "figures"
+    figures_dir.mkdir(parents=True, exist_ok=True)
+
+    testing_model_names = [
+        "Mean Baseline",
+        "Linear Regression",
+        "kNN Regression (K=5)",
+    ]
+
+    testing_residuals = [
+        residual_sets[(model_name, "Testing")]
+        for model_name in testing_model_names
+    ]
+
+    plt.figure(figsize=(10, 6))
+
+    plt.boxplot(testing_residuals, showmeans=True)
+
+    plt.xticks(
+        [1, 2, 3],
+        testing_model_names,
+    )
+
+    plt.axhline(
+        y=0,
+        color="red",
+        linestyle="--",
+        linewidth=1.5,
+        label="Zero residual",
+    )
+
+    plt.xlabel("Regression Model")
+    plt.ylabel("Residual (minutes)")
+    plt.title("Comparison of Testing Residuals")
+    plt.grid(axis="y", alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+
+    residual_plot_path = (
+        figures_dir / "eta_residual_comparison.png"
+    )
+
+    plt.savefig(
+        residual_plot_path,
+        dpi=300,
+        bbox_inches="tight",
+    )
+
+    plt.close()
+
+    assert residual_plot_path.is_file()
+    assert residual_plot_path.stat().st_size > 0
+
+    print("\nComparative residual plot saved successfully.")
+    print(f"Figure: {residual_plot_path}")
+
+
+        # Save residual summary statistics report
+    reports_dir = ROOT / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+
+    residual_summary_path = (
+        reports_dir / "eta_residual_summary.csv"
+    )
+
+    residual_summary_df.to_csv(
+        residual_summary_path,
+        index=False,
+        float_format="%.6f",
+    )
+
+    # Validate the saved residual summary report
+    assert residual_summary_path.is_file()
+    assert residual_summary_path.stat().st_size > 0
+
+    saved_residual_summary = pd.read_csv(
+        residual_summary_path
+    )
+
+    assert saved_residual_summary.shape == (
+        residual_summary_df.shape
+    )
+
+    assert saved_residual_summary.columns.tolist() == (
+        residual_summary_df.columns.tolist()
+    )
+
+    assert len(saved_residual_summary) == 6
+
+    pd.testing.assert_frame_equal(
+        saved_residual_summary,
+        residual_summary_df.round(6),
+        check_dtype=False,
+    )
+
+    print("\nResidual summary CSV saved successfully.")
+    print(f"Residual summary file: {residual_summary_path}")

@@ -266,10 +266,235 @@ The generated report contains:
 The comparison table and saved CSV were successfully
 validated.
 
-## 14. Next Steps
 
-- Analyse residuals and prediction errors.
-- Examine model assumptions and limitations.
+## 14. Residual Analysis and Prediction Error Diagnostics
+
+### 14.1 Objective
+
+Residual analysis was performed to examine prediction errors,
+systematic prediction bias, residual dispersion, and extreme
+prediction errors across the three ETA regression models:
+
+- Mean Baseline Regression
+- Linear Regression
+- k-Nearest Neighbours Regression (K=5)
+
+The analysis was conducted separately for the training dataset
+(9,600 observations) and testing dataset (2,400 observations).
+
+### 14.2 Residual Definition
+
+Residuals were calculated as:
+
+Residual = Actual ETA - Predicted ETA
+
+Interpretation:
+
+- Positive residual: the model underpredicts delivery time.
+- Negative residual: the model overpredicts delivery time.
+- Zero residual: the predicted and actual delivery times match.
+
+All residual values are expressed in minutes.
+
+### 14.3 Residual Validation
+
+Six residual arrays were generated, corresponding to the three
+regression models evaluated on the training and testing datasets.
+
+The following validation checks were performed:
+
+- Correct residual array dimensions.
+- Residual counts matching the corresponding dataset sizes.
+- Absence of non-finite residual values.
+- Valid residual summary statistics.
+- Prediction error percentages within the range of 0 to 100.
+- Underprediction, overprediction, and exact prediction
+  percentages summing to 100%.
+
+All implemented residual validation checks passed successfully.
+
+### 14.4 Residual Summary Statistics
+
+The following statistics were calculated for each model and
+dataset combination:
+
+- Number of observations
+- Mean residual
+- Median residual
+- Residual standard deviation
+- Minimum residual
+- Maximum residual
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Underprediction percentage
+- Overprediction percentage
+- Exact prediction percentage
+
+#### Training Dataset Results
+
+| Model | Mean Residual | Median Residual | Residual SD | MAE | RMSE |
+|---|---:|---:|---:|---:|---:|
+| Mean Baseline | 0.000000 | -1.751417 | 14.417368 | 11.319681 | 14.417368 |
+| Linear Regression | 0.000000 | -0.091621 | 4.812249 | 3.553897 | 4.812249 |
+| kNN Regression (K=5) | 1.017931 | 0.700000 | 6.006567 | 4.695440 | 6.092210 |
+
+#### Testing Dataset Results
+
+| Model | Mean Residual | Median Residual | Residual SD | MAE | RMSE |
+|---|---:|---:|---:|---:|---:|
+| Mean Baseline | 0.586667 | -1.501417 | 15.268317 | 11.779823 | 15.279584 |
+| Linear Regression | 0.020203 | -0.253658 | 4.934921 | 3.586095 | 4.934962 |
+| kNN Regression (K=5) | 1.388783 | 0.950000 | 7.512010 | 5.828417 | 7.639307 |
+
+### 14.5 Prediction Error Direction
+
+The percentages of underprediction, overprediction, and exact
+prediction were calculated using the sign of each residual.
+
+#### Testing Dataset
+
+| Model | Underprediction (%) | Overprediction (%) | Exact Prediction (%) |
+|---|---:|---:|---:|
+| Mean Baseline | 45.958333 | 54.041667 | 0.000000 |
+| Linear Regression | 47.458333 | 52.541667 | 0.000000 |
+| kNN Regression (K=5) | 55.500000 | 44.416667 | 0.083333 |
+
+Linear Regression exhibited a mean testing residual close to
+zero, indicating limited aggregate prediction bias.
+
+The positive mean and median testing residuals of kNN Regression
+indicate a tendency to underestimate actual delivery times.
+
+Exact predictions were identified using strict numerical
+equality. Therefore, exact prediction percentages should not
+be interpreted as a standalone measure of model quality.
+
+### 14.6 Comparative Residual Visualization
+
+A comparative box plot was generated using the testing residuals
+of all three regression models.
+
+The visualization includes a horizontal zero-residual reference
+line and displays residual distributions, central tendency,
+dispersion, and potential outliers.
+
+![Comparison of Testing Residuals](../reports/figures/eta_residual_comparison.png)
+
+The figure is saved at:
+
+`reports/figures/eta_residual_comparison.png`
+
+### 14.7 Interpretation of Residual Distributions
+
+#### Mean Baseline Regression
+
+- Exhibited the widest residual distribution.
+- Produced the highest testing MAE and RMSE.
+- Demonstrated substantial prediction variability.
+- Recorded a maximum positive testing residual of 92.248583
+  minutes, indicating a substantial underprediction.
+
+#### Linear Regression
+
+- Exhibited the narrowest residual distribution among the
+  evaluated models.
+- Produced the lowest training and testing MAE and RMSE.
+- Recorded a mean testing residual of 0.020203 minutes.
+- Reduced testing MAE by approximately 69.56% relative to
+  the mean baseline.
+- Reduced testing RMSE by approximately 67.70% relative to
+  the mean baseline.
+- Demonstrated limited aggregate prediction bias, although
+  individual observations still exhibited substantial errors.
+
+#### kNN Regression (K=5)
+
+- Improved prediction accuracy relative to the mean baseline.
+- Exhibited greater residual dispersion than Linear Regression.
+- Recorded a positive mean testing residual of 1.388783 minutes.
+- Underpredicted delivery time for 55.50% of testing observations.
+- Exhibited a larger training-to-testing error increase than
+  Linear Regression.
+
+### 14.8 Extreme Prediction Errors
+
+| Model | Minimum Testing Residual | Maximum Testing Residual |
+|---|---:|---:|
+| Mean Baseline | -38.551417 | 92.248583 |
+| Linear Regression | -24.908061 | 54.048629 |
+| kNN Regression (K=5) | -26.700000 | 45.660000 |
+
+All three models exhibited extreme prediction errors.
+
+Although Linear Regression achieved the lowest overall testing
+MAE and RMSE, its maximum positive residual exceeded that of
+kNN Regression.
+
+This demonstrates that improved average prediction accuracy
+does not necessarily eliminate extreme individual errors.
+
+Further investigation of extreme residuals and relevant
+operational subgroups is warranted.
+
+### 14.9 Limitations and Model Selection Considerations
+
+- A residual mean close to zero does not guarantee accurate
+  predictions for every observation.
+- Residual box plots alone cannot establish normality,
+  homoscedasticity, or independence.
+- Extreme residuals should be investigated before considering
+  their exclusion.
+- Aggregate performance metrics may conceal differences in
+  prediction accuracy across operational subgroups.
+- Training-to-testing performance differences provide
+  descriptive evidence of generalization but do not establish
+  overfitting on their own.
+- Testing results are reported for comparative evaluation,
+  not for repeated hyperparameter tuning.
+- Final model selection should be supported by validation
+  performed exclusively within the training dataset.
+
+Linear Regression demonstrated the strongest observed aggregate
+performance among the three evaluated regression models.
+However, final model selection remains subject to appropriate
+training-set validation.
+
+### 14.10 Residual Analysis Report and Reproducibility
+
+The complete residual summary statistics were exported to:
+
+[Residual Summary CSV](../reports/eta_residual_summary.csv)
+
+The report contains six rows, representing the three regression
+models evaluated on both training and testing datasets.
+
+The saved CSV was validated for:
+
+- Successful file creation.
+- Non-zero file size.
+- Correct dimensions.
+- Correct column names and ordering.
+- Six model-dataset combinations.
+- Agreement with the calculated summary statistics rounded
+  to six decimal places.
+
+The comparative residual figure was also validated for
+successful file creation and non-zero file size.
+
+The residual analysis and associated reports can be reproduced
+from the repository root using:
+
+```bash
+python -m src.eta_regression
+```
+
+The regression script executed successfully, and both residual
+analysis output files were generated and verified.
+
+## 15. Next Steps
+
+- Examine regression model assumptions and limitations.
+- Investigate extreme residuals and prediction errors.
 - Evaluate model performance across relevant subgroups.
 - Perform model selection using training-set validation.
 - Avoid repeatedly tuning against the held-out test set.
