@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from scipy import stats
 
 from sklearn.dummy import DummyRegressor
 from sklearn.metrics import (
@@ -732,3 +733,329 @@ if __name__ == "__main__":
 
     print("\nResidual summary CSV saved successfully.")
     print(f"Residual summary file: {residual_summary_path}")
+    # --------------------------------------------------
+    # Linear Regression Assumption Diagnostics
+    # --------------------------------------------------
+
+    print("\n" + "=" * 60)
+    print("LINEAR REGRESSION ASSUMPTION DIAGNOSTICS")
+    print("=" * 60)
+
+    # Use training residuals for model assumption diagnostics
+    diagnostic_actual = np.asarray(y_train).ravel()
+    diagnostic_fitted = np.asarray(linear_train_pred).ravel()
+
+    diagnostic_residuals = (
+        diagnostic_actual - diagnostic_fitted
+    )
+
+    # Validate diagnostic arrays
+    assert len(diagnostic_actual) == len(diagnostic_fitted)
+    assert len(diagnostic_residuals) == len(y_train)
+    assert np.isfinite(diagnostic_residuals).all()
+
+    print(f"Number of observations: {len(diagnostic_residuals)}")
+    print(f"Mean residual: {np.mean(diagnostic_residuals):.6f}")
+    print(f"Residual SD: {np.std(diagnostic_residuals, ddof=1):.6f}")
+    # Residual normality assessment
+    print("\n--- Residual Normality Assessment ---")
+
+    residual_skewness = stats.skew(
+        diagnostic_residuals, bias=False
+    )
+
+    residual_kurtosis = stats.kurtosis(
+        diagnostic_residuals,
+        fisher=True,
+        bias=False,
+    )
+
+    # Limit Shapiro-Wilk sample size to 5000 observations
+    rng = np.random.default_rng(RANDOM_STATE)
+
+    if len(diagnostic_residuals) > 5000:
+        normality_sample = rng.choice(
+            diagnostic_residuals,
+            size=5000,
+            replace=False,
+        )
+    else:
+        normality_sample = diagnostic_residuals
+
+    shapiro_stat, shapiro_p = stats.shapiro(
+        normality_sample
+    )
+
+    print(f"Residual skewness: {residual_skewness:.6f}")
+    print(f"Residual excess kurtosis: {residual_kurtosis:.6f}")
+    print(f"Shapiro-Wilk sample size: {len(normality_sample)}")
+    print(f"Shapiro-Wilk statistic: {shapiro_stat:.6f}")
+    print(f"Shapiro-Wilk p-value: {shapiro_p:.6e}")
+
+    if shapiro_p < 0.05:
+        print("Normality test: Reject the null hypothesis.")
+    else:
+        print("Normality test: Fail to reject the null hypothesis.")
+            # Homoscedasticity assessment
+    print("\n--- Homoscedasticity Assessment ---")
+
+    squared_residuals = diagnostic_residuals ** 2
+
+    # Auxiliary regression using fitted values
+    auxiliary_X = diagnostic_fitted.reshape(-1, 1)
+
+    auxiliary_model = LinearRegression()
+    auxiliary_model.fit(auxiliary_X, squared_residuals)
+
+    auxiliary_r2 = auxiliary_model.score(
+        auxiliary_X,
+        squared_residuals,
+    )
+
+    # Koenker studentized Breusch-Pagan statistic
+    bp_statistic = len(diagnostic_residuals) * auxiliary_r2
+    bp_df = 1
+
+    bp_p_value = stats.chi2.sf(
+        bp_statistic,
+        df=bp_df,
+    )
+
+    print(f"Auxiliary regression R2: {auxiliary_r2:.6f}")
+    print(f"Breusch-Pagan statistic: {bp_statistic:.6f}")
+    print(f"Degrees of freedom: {bp_df}")
+    print(f"Breusch-Pagan p-value: {bp_p_value:.6e}")
+
+    if bp_p_value < 0.05:
+        print("Evidence of heteroscedasticity detected.")
+    else:
+        print("No significant evidence of heteroscedasticity.")
+    # Linearity assessment
+    print("\n--- Linearity Assessment ---")
+
+    centered_fitted = (
+        diagnostic_fitted - np.mean(diagnostic_fitted)
+    )
+
+    squared_fitted = centered_fitted ** 2
+
+    linearity_stat, linearity_p = stats.spearmanr(
+        squared_fitted,
+        diagnostic_residuals,
+    )
+
+    print(
+        f"Spearman correlation: {linearity_stat:.6f}"
+    )
+
+    print(
+        f"Linearity diagnostic p-value: {linearity_p:.6e}"
+    )
+
+    if linearity_p < 0.05:
+        print("Possible nonlinear residual pattern detected.")
+    else:
+        print("No significant quadratic residual association detected.")
+    # Multicollinearity assessment
+    print("\n--- Multicollinearity Assessment ---")
+
+    vif_features = X_train[NUMERIC_FEATURES].copy()
+
+    vif_results = []
+
+    for feature in vif_features.columns:
+
+        vif_target = vif_features[feature]
+
+        vif_predictors = vif_features.drop(
+            columns=[feature]
+        )
+
+        if vif_target.nunique() <= 1:
+            vif_value = np.nan
+
+        elif vif_predictors.shape[1] == 0:
+            vif_value = 1.0
+
+        else:
+            vif_model = LinearRegression()
+
+            vif_model.fit(
+                vif_predictors,
+                vif_target,
+            )
+
+            vif_r2 = vif_model.score(
+                vif_predictors,
+                vif_target,
+            )
+
+            if np.isclose(vif_r2, 1.0):
+                vif_value = np.inf
+            else:
+                vif_value = 1.0 / (1.0 - vif_r2)
+
+        vif_results.append(
+            {
+                "feature": feature,
+                "VIF": vif_value,
+            }
+        )
+
+    vif_df = pd.DataFrame(vif_results)
+
+    vif_df = vif_df.sort_values(
+        by="VIF",
+        ascending=False,
+    ).reset_index(drop=True)
+
+    print(vif_df.to_string(index=False))
+    # Independence of residuals assessment
+    print("\n--- Independence of Residuals Assessment ---")
+
+    residual_differences = np.diff(
+        diagnostic_residuals
+    )
+
+    dw_numerator = np.sum(
+        residual_differences ** 2
+    )
+
+    dw_denominator = np.sum(
+        diagnostic_residuals ** 2
+    )
+
+    if dw_denominator > 0:
+        durbin_watson = dw_numerator / dw_denominator
+    else:
+        durbin_watson = np.nan
+
+    print(f"Durbin-Watson statistic: {durbin_watson:.6f}")
+
+    if np.isnan(durbin_watson):
+        print("Durbin-Watson statistic is undefined.")
+    elif durbin_watson < 1.5:
+        print("Possible positive residual autocorrelation.")
+    elif durbin_watson > 2.5:
+        print("Possible negative residual autocorrelation.")
+    else:
+        print("No strong first-order autocorrelation indicated.")
+
+    print(
+        "Caution: Durbin-Watson depends on observation order. "
+        "Randomly ordered observations cannot establish "
+        "temporal independence."
+    )
+
+    # Regression assumption diagnostic plots
+    print("\n--- Regression Assumption Diagnostic Plots ---")
+
+    fig, axes = plt.subplots(
+        2,
+        2,
+        figsize=(14, 10),
+    )
+
+    # Plot 1: Residuals versus fitted values
+    axes[0, 0].scatter(
+        diagnostic_fitted,
+        diagnostic_residuals,
+        alpha=0.3,
+        s=10,
+        color="steelblue",
+    )
+
+    axes[0, 0].axhline(
+        y=0,
+        color="red",
+        linestyle="--",
+    )
+
+    axes[0, 0].set_title("Residuals vs Fitted Values")
+    axes[0, 0].set_xlabel("Fitted delivery time (min)")
+    axes[0, 0].set_ylabel("Residuals (min)")
+
+    # Plot 2: Normal Q-Q plot
+    stats.probplot(
+        diagnostic_residuals,
+        dist="norm",
+        plot=axes[0, 1],
+    )
+
+    axes[0, 1].set_title("Normal Q-Q Plot")
+
+    # Plot 3: Scale-location plot
+    diagnostic_sd = np.std(
+        diagnostic_residuals,
+        ddof=1,
+    )
+
+    assert diagnostic_sd > 0
+
+    standardized_residuals = (
+        diagnostic_residuals
+        / diagnostic_sd
+    )
+
+    axes[1, 0].scatter(
+        diagnostic_fitted,
+        np.sqrt(np.abs(standardized_residuals)),
+        alpha=0.3,
+        s=10,
+        color="darkorange",
+    )
+
+    axes[1, 0].set_title("Scale-Location Plot")
+    axes[1, 0].set_xlabel("Fitted delivery time (min)")
+    axes[1, 0].set_ylabel("Sqrt(|Scaled residuals|)")
+
+    # Plot 4: Residuals versus observation index
+    axes[1, 1].scatter(
+        np.arange(len(diagnostic_residuals)),
+        diagnostic_residuals,
+        alpha=0.3,
+        s=10,
+        color="seagreen",
+    )
+
+    axes[1, 1].axhline(
+        y=0,
+        color="red",
+        linestyle="--",
+    )
+
+    axes[1, 1].set_title("Residuals vs Observation Index")
+    axes[1, 1].set_xlabel("Training observation index")
+    axes[1, 1].set_ylabel("Residuals (min)")
+
+    for ax in axes.flat:
+        ax.grid(alpha=0.2)
+
+    fig.suptitle(
+        "ETA Linear Regression - Assumption Diagnostics",
+        fontsize=16,
+        fontweight="bold",
+    )
+
+    fig.tight_layout(
+        rect=[0, 0, 1, 0.96]
+    )
+
+    assumption_plot_path = (
+        residual_summary_path.parent
+        / "eta_regression_assumption_diagnostics.png"
+    )
+
+    fig.savefig(
+        assumption_plot_path,
+        dpi=300,
+        bbox_inches="tight",
+    )
+
+    plt.close(fig)
+
+    assert assumption_plot_path.is_file()
+    assert assumption_plot_path.stat().st_size > 0
+
+    print("Assumption diagnostic plots saved successfully.")
+    print(f"Diagnostic plot file: {assumption_plot_path}")

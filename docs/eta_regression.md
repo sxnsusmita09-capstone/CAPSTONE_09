@@ -491,9 +491,240 @@ python -m src.eta_regression
 The regression script executed successfully, and both residual
 analysis output files were generated and verified.
 
-## 15. Next Steps
 
-- Examine regression model assumptions and limitations.
+## 15. Linear Regression Assumption Diagnostics
+
+### 15.1 Objective
+
+Linear regression assumption diagnostics were performed
+to assess the statistical properties, reliability,
+and limitations of the ETA linear regression model.
+
+The assessment was conducted using 9,600 training
+observations to examine the following assumptions:
+
+- Linearity
+- Normality of residuals
+- Homoscedasticity
+- Absence of severe multicollinearity
+- Independence of residuals
+
+### 15.2 Residual Summary
+
+Residuals were calculated as the difference between
+actual and predicted delivery times.
+
+| Statistic | Value |
+|---|---:|
+| Training observations | 9600 |
+| Mean residual | 0.000000 |
+| Residual standard deviation | 4.812500 |
+| Residual skewness | 0.929288 |
+| Residual excess kurtosis | 6.979829 |
+
+The approximately zero mean residual indicates that
+the fitted model has no overall systematic prediction
+bias on the training dataset.
+
+However, positive skewness and elevated excess
+kurtosis indicate an asymmetric, heavy-tailed
+residual distribution.
+
+### 15.3 Normality Assessment
+
+Residual normality was assessed using the
+Shapiro-Wilk test and a normal Q-Q plot.
+
+| Statistic | Value |
+|---|---:|
+| Sample size | 5000 |
+| Shapiro-Wilk statistic | 0.943619 |
+| p-value | 4.678241e-40 |
+| Significance level | 0.05 |
+
+The null hypothesis of residual normality was rejected.
+
+The Q-Q plot also demonstrated substantial departures
+from theoretical normal quantiles, particularly in
+the upper tail.
+
+Therefore, the normality assumption was not satisfied.
+
+This limitation primarily affects conventional
+statistical inference and prediction intervals.
+It does not automatically invalidate the predictive
+usefulness of the regression model.
+
+### 15.4 Homoscedasticity Assessment
+
+A Breusch-Pagan-type diagnostic using fitted values
+was performed to investigate whether residual
+variance remained constant.
+
+| Statistic | Value |
+|---|---:|
+| Auxiliary regression R-squared | 0.002845 |
+| Test statistic | 27.315692 |
+| Degrees of freedom | 1 |
+| p-value | 1.728034e-07 |
+
+The statistically significant p-value indicates
+evidence of heteroscedasticity.
+
+However, the low auxiliary R-squared suggests that
+the fitted values explain only a small proportion
+of the variation in squared residuals.
+
+Prediction uncertainty may therefore vary across
+different delivery-time ranges.
+
+### 15.5 Linearity Assessment
+
+Linearity was investigated using residual plots
+and a Spearman correlation diagnostic for
+quadratic residual association.
+
+| Statistic | Value |
+|---|---:|
+| Spearman correlation | -0.002212 |
+| p-value | 0.8284053 |
+
+No statistically significant quadratic residual
+association was detected.
+
+The residual-versus-fitted plot also showed no
+obvious strong systematic curvature.
+
+These findings support the approximate adequacy
+of the linear specification, although they do
+not establish the absence of all nonlinear
+relationships.
+
+### 15.6 Multicollinearity Assessment
+
+Variance Inflation Factors (VIFs) were calculated
+for the numerical predictor variables.
+
+| Feature | VIF |
+|---|---:|
+| order_value_inr | 9.164208 |
+| items | 5.177292 |
+| value_per_item | 3.205470 |
+| is_weekend | 2.702933 |
+| day_of_week | 2.701941 |
+| order_hour | 1.421199 |
+| is_peak_hour | 1.421013 |
+| prep_time_min | 1.001911 |
+| rider_load | 1.001801 |
+| promo_used | 1.001312 |
+| distance_km | 1.000367 |
+
+The highest VIF was observed for order_value_inr,
+followed by items and value_per_item.
+
+These findings are consistent with the relationships
+between order value, item count, and the derived
+value-per-item feature.
+
+Elevated multicollinearity may reduce the stability
+and interpretability of individual regression
+coefficients.
+
+No assessed numerical predictor exceeded the
+commonly used VIF threshold of 10. However,
+order_value_inr and items warrant further attention.
+
+### 15.7 Independence of Residuals
+
+Residual independence was investigated using
+the Durbin-Watson statistic.
+
+| Statistic | Value |
+|---|---:|
+| Durbin-Watson statistic | 1.995564 |
+
+The statistic was approximately 2, indicating
+no strong first-order residual autocorrelation
+in the evaluated observation order.
+
+However, Durbin-Watson is sensitive to observation
+ordering. Randomly ordered training observations
+cannot establish temporal independence.
+
+A chronological residual assessment would be
+required to evaluate time-dependent autocorrelation.
+
+### 15.8 Regression Assumption Diagnostic Plots
+
+The following four diagnostic plots were generated:
+
+- Residuals versus fitted values
+- Normal Q-Q plot
+- Scale-location plot
+- Residuals versus observation index
+
+![Linear Regression Assumption Diagnostics](../reports/eta_regression_assumption_diagnostics.png)
+
+The diagnostic figure provides visual evidence
+supporting the statistical assumption assessments.
+
+### 15.9 Summary of Assumption Assessments
+
+| Assumption | Assessment |
+|---|---|
+| Linearity | Approximately supported by available diagnostics |
+| Residual normality | Violated |
+| Homoscedasticity | Violated |
+| Multicollinearity | Elevated for selected numerical predictors |
+| Residual independence | No strong autocorrelation in evaluated order; temporal independence unconfirmed |
+
+### 15.10 Model Limitations and Implications
+
+The linear regression model remains a useful and
+interpretable candidate for ETA prediction.
+
+Nevertheless, the diagnostic findings highlight
+several limitations:
+
+- Non-normal and heavy-tailed residuals.
+- Evidence of non-constant residual variance.
+- Elevated multicollinearity among selected predictors.
+- Potential sensitivity to extreme delivery delays.
+- Unconfirmed temporal independence.
+
+Future improvements may include robust regression,
+heteroscedasticity-aware uncertainty estimation,
+feature refinement, and nonlinear modelling.
+
+Any model refinement and selection should be
+performed using training-set validation rather
+than repeated tuning against the held-out test set.
+
+### 15.11 Reproducibility
+
+The assumption diagnostics were implemented in:
+
+`src/eta_regression.py`
+
+The generated diagnostic figure was saved to:
+
+`reports/eta_regression_assumption_diagnostics.png`
+
+The complete regression analysis and diagnostic
+figure can be reproduced from the repository
+root using:
+
+```bash
+python -m src.eta_regression
+```
+
+The script executed successfully, and the diagnostic
+figure was verified for successful file creation
+and non-zero file size.
+
+
+## 16. Next Steps
+
 - Investigate extreme residuals and prediction errors.
 - Evaluate model performance across relevant subgroups.
 - Perform model selection using training-set validation.
