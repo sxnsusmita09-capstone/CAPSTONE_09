@@ -1,10 +1,14 @@
-
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LinearRegression
 """Delivery-time regression models for Part B Stage 1."""
 
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from sklearn.dummy import DummyRegressor
 from sklearn.metrics import (
@@ -13,7 +17,11 @@ from sklearn.metrics import (
     r2_score,
 )
 
-from src.features import build_features
+from src.features import (
+    build_features,
+    NUMERIC_FEATURES,
+    CATEGORICAL_FEATURES,
+)
 
 
 # Project paths
@@ -123,8 +131,150 @@ def evaluate_regression(y_true, y_pred, dataset_name):
     return metrics
 
 
+def build_preprocessor():
+    """Create a reusable preprocessing transformer for ETA regression."""
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            (
+                "numeric",
+                StandardScaler(),
+                NUMERIC_FEATURES,
+            ),
+            (
+                "categorical",
+                OneHotEncoder(handle_unknown="ignore"),
+                CATEGORICAL_FEATURES,
+            ),
+        ],
+        remainder="drop",
+    )
+
+    return preprocessor
+
+
+def build_linear_regression_pipeline():
+    """Create a preprocessing and Linear Regression pipeline."""
+
+    pipeline = Pipeline(
+        steps=[
+            ("preprocessor", build_preprocessor()),
+            ("model", LinearRegression()),
+        ]
+    )
+
+    return pipeline
+
+
+def train_linear_regression(X_train, X_test, y_train):
+    """Train the Linear Regression pipeline and generate predictions."""
+
+    pipeline = build_linear_regression_pipeline()
+
+    pipeline.fit(X_train, y_train)
+
+    train_pred = pipeline.predict(X_train)
+    test_pred = pipeline.predict(X_test)
+
+    print("\nLinear Regression model trained successfully.")
+    print(f"Training predictions: {len(train_pred)}")
+    print(f"Testing predictions: {len(test_pred)}")
+
+    return pipeline, train_pred, test_pred
+
+
+
+
+def save_regression_plots(y_true, y_pred):
+    """Generate and save Linear Regression diagnostic plots."""
+
+    figures_dir = ROOT / "reports" / "figures"
+    figures_dir.mkdir(parents=True, exist_ok=True)
+
+    y_true = np.asarray(y_true).ravel()
+    y_pred = np.asarray(y_pred).ravel()
+    residuals = y_true - y_pred
+
+    # Plot 1: Actual vs Predicted ETA
+    lower = min(y_true.min(), y_pred.min())
+    upper = max(y_true.max(), y_pred.max())
+
+    plt.figure(figsize=(8, 6))
+    plt.scatter(
+        y_true, y_pred,
+        alpha=0.4, s=15, color="royalblue",
+        label="Test predictions"
+    )
+    plt.plot(
+        [lower, upper], [lower, upper],
+        "r--", linewidth=2,
+        label="Perfect prediction"
+    )
+    plt.xlabel("Actual delivery time (minutes)")
+    plt.ylabel("Predicted delivery time (minutes)")
+    plt.title("Linear Regression: Actual vs Predicted ETA")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(
+        figures_dir / "eta_actual_vs_predicted.png",
+        dpi=300, bbox_inches="tight"
+    )
+    plt.close()
+
+    # Plot 2: Residuals vs Predicted ETA
+    plt.figure(figsize=(8, 6))
+    plt.scatter(
+        y_pred, residuals,
+        alpha=0.4, s=15, color="royalblue",
+        label="Test residuals"
+    )
+    plt.axhline(
+        0, color="red", linestyle="--",
+        linewidth=2, label="Zero residual"
+    )
+    plt.xlabel("Predicted delivery time (minutes)")
+    plt.ylabel("Residual (minutes)")
+    plt.title("Linear Regression: Residuals vs Predicted ETA")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(
+        figures_dir / "eta_residuals_vs_predicted.png",
+        dpi=300, bbox_inches="tight"
+    )
+    plt.close()
+
+    # Plot 3: Residual Distribution
+    plt.figure(figsize=(8, 6))
+    plt.hist(
+        residuals, bins=50,
+        color="royalblue", edgecolor="black",
+        alpha=0.7
+    )
+    plt.axvline(
+        0, color="red", linestyle="--",
+        linewidth=2, label="Zero residual"
+    )
+    plt.xlabel("Residual (minutes)")
+    plt.ylabel("Frequency")
+    plt.title("Linear Regression: Residual Distribution")
+    plt.legend()
+    plt.grid(axis="y", alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(
+        figures_dir / "eta_residual_distribution.png",
+        dpi=300, bbox_inches="tight"
+    )
+    plt.close()
+
+    print("\nAll three diagnostic plots saved successfully.")
+    print(f"Figures directory: {figures_dir}")
+
+
 if __name__ == "__main__":
     X_train, X_test, y_train, y_test = load_datasets()
+
 
     baseline_model, train_pred, test_pred = train_mean_baseline(
         X_train, X_test, y_train
@@ -177,3 +327,27 @@ if __name__ == "__main__":
 
 
 
+
+
+    # Train the Linear Regression model
+    linear_model, linear_train_pred, linear_test_pred = train_linear_regression(
+        X_train, X_test, y_train
+    )
+
+    # Evaluate Linear Regression performance
+    linear_train_metrics = evaluate_regression(
+        y_train,
+        linear_train_pred,
+        "Linear Regression Training",
+    )
+
+    linear_test_metrics = evaluate_regression(
+        y_test,
+        linear_test_pred,
+        "Linear Regression Testing",
+    )
+
+    print("\nLinear Regression evaluation completed successfully.")
+
+        # Generate diagnostic plots using testing predictions
+    save_regression_plots(y_test, linear_test_pred)
