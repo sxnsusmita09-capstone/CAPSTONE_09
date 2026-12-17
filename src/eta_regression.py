@@ -2,6 +2,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsRegressor
 """Delivery-time regression models for Part B Stage 1."""
 
 from pathlib import Path
@@ -165,6 +166,20 @@ def build_linear_regression_pipeline():
 
     return pipeline
 
+def build_knn_regression_pipeline(n_neighbors=5):
+    """Create a preprocessing and kNN Regression pipeline."""
+
+    pipeline = Pipeline(
+        steps=[
+            ("preprocessor", build_preprocessor()),
+            ("model", KNeighborsRegressor(
+                n_neighbors=n_neighbors
+            )),
+        ]
+    )
+
+    return pipeline
+
 
 def train_linear_regression(X_train, X_test, y_train):
     """Train the Linear Regression pipeline and generate predictions."""
@@ -177,6 +192,25 @@ def train_linear_regression(X_train, X_test, y_train):
     test_pred = pipeline.predict(X_test)
 
     print("\nLinear Regression model trained successfully.")
+    print(f"Training predictions: {len(train_pred)}")
+    print(f"Testing predictions: {len(test_pred)}")
+
+    return pipeline, train_pred, test_pred
+
+def train_knn_regression(X_train, X_test, y_train, n_neighbors=5):
+    """Train the kNN Regression pipeline and generate predictions."""
+
+    pipeline = build_knn_regression_pipeline(
+        n_neighbors=n_neighbors
+    )
+
+    pipeline.fit(X_train, y_train)
+
+    train_pred = pipeline.predict(X_train)
+    test_pred = pipeline.predict(X_test)
+
+    print("\nkNN Regression model trained successfully.")
+    print(f"Number of neighbors: {n_neighbors}")
     print(f"Training predictions: {len(train_pred)}")
     print(f"Testing predictions: {len(test_pred)}")
 
@@ -351,3 +385,133 @@ if __name__ == "__main__":
 
         # Generate diagnostic plots using testing predictions
     save_regression_plots(y_test, linear_test_pred)
+
+        # Train kNN Regression model
+    knn_pipeline, knn_train_pred, knn_test_pred = train_knn_regression(
+        X_train,
+        X_test,
+        y_train,
+        n_neighbors=5,
+    )
+
+    # Validate kNN predictions
+    assert len(knn_train_pred) == len(y_train)
+    assert len(knn_test_pred) == len(y_test)
+    assert np.isfinite(knn_train_pred).all()
+    assert np.isfinite(knn_test_pred).all()
+
+    print("\nkNN Regression prediction validation passed.")
+
+        # Evaluate kNN Regression performance
+    knn_train_metrics = evaluate_regression(
+        y_train,
+        knn_train_pred,
+        "kNN Regression Training",
+    )
+
+    knn_test_metrics = evaluate_regression(
+        y_test,
+        knn_test_pred,
+        "kNN Regression Testing",
+    )
+
+    print("\nkNN Regression evaluation completed successfully.")
+        # Compare regression model performance
+    comparison_df = pd.DataFrame([
+        {
+            "Model": "Mean Baseline",
+            "Dataset": "Training",
+            **train_metrics,
+        },
+        {
+            "Model": "Mean Baseline",
+            "Dataset": "Testing",
+            **test_metrics,
+        },
+        {
+            "Model": "Linear Regression",
+            "Dataset": "Training",
+            **linear_train_metrics,
+        },
+        {
+            "Model": "Linear Regression",
+            "Dataset": "Testing",
+            **linear_test_metrics,
+        },
+        {
+            "Model": "kNN Regression (K=5)",
+            "Dataset": "Training",
+            **knn_train_metrics,
+        },
+        {
+            "Model": "kNN Regression (K=5)",
+            "Dataset": "Testing",
+            **knn_test_metrics,
+        },
+    ])
+
+    # Display regression model comparison
+    print("\nRegression Model Performance Comparison")
+    print("-" * 80)
+    print(comparison_df.round(6).to_string(index=False))
+
+    # Validate regression model comparison table
+    assert comparison_df.shape == (6, 5)
+
+    assert set(comparison_df["Dataset"]) == {
+        "Training", "Testing"
+    }
+
+    assert comparison_df["Model"].nunique() == 3
+
+    assert not comparison_df.duplicated(
+        subset=["Model", "Dataset"]
+    ).any()
+
+    assert np.isfinite(
+        comparison_df[["MAE", "RMSE", "R2"]].to_numpy()
+    ).all()
+
+    assert (comparison_df["MAE"] >= 0).all()
+    assert (comparison_df["RMSE"] >= 0).all()
+
+    assert (
+        comparison_df["RMSE"]
+        >= comparison_df["MAE"] - 1e-10
+    ).all()
+
+    assert (comparison_df["R2"] <= 1.0).all()
+
+    print("\nRegression model comparison validation passed.")
+
+    # Save validated regression model comparison
+    reports_dir = Path(__file__).resolve().parents[1] / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+
+    comparison_path = reports_dir / "eta_regression_comparison.csv"
+
+    comparison_df.to_csv(
+        comparison_path,
+        index=False,
+        float_format="%.6f",
+    )
+
+    # Validate saved comparison file
+    assert comparison_path.is_file()
+
+    saved_comparison = pd.read_csv(comparison_path)
+
+    assert saved_comparison.shape == comparison_df.shape
+
+    assert saved_comparison.columns.tolist() == (
+        comparison_df.columns.tolist()
+    )
+
+    pd.testing.assert_frame_equal(
+        saved_comparison,
+        comparison_df.round(6),
+        check_dtype=False,
+    )
+
+    print("\nRegression model comparison CSV saved successfully.")
+    print(f"Comparison file: {comparison_path}")

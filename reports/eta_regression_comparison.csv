@@ -1,0 +1,7 @@
+Model,Dataset,MAE,RMSE,R2
+Mean Baseline,Training,11.319681,14.417368,0.000000
+Mean Baseline,Testing,11.779823,15.279584,-0.001476
+Linear Regression,Training,3.553897,4.812249,0.888590
+Linear Regression,Testing,3.586095,4.934962,0.895532
+kNN Regression (K=5),Training,4.695440,6.092210,0.821443
+kNN Regression (K=5),Testing,5.828417,7.639307,0.749663

@@ -207,14 +207,70 @@ Generated evaluation report:
 The report contains training and testing baseline
 metrics recorded to six decimal places.
 
-## 13. Next Steps
+## 13. Regression Model Performance Comparison
 
-- Develop feature-based regression models.
-- Implement appropriate categorical encoding.
-- Fit preprocessing transformations on training data.
-- Evaluate candidate models using consistent metrics.
-- Compare model performance against the mean baseline.
+Three regression approaches were evaluated:
+
+- Mean Baseline
+- Linear Regression
+- k-Nearest Neighbours Regression (K=5)
+
+Model performance was evaluated on the training and testing
+datasets using MAE, RMSE and R².
+
+### 13.1 Performance Results
+
+| Model | Dataset | MAE | RMSE | R² |
+|---|---|---:|---:|---:|
+| Mean Baseline | Training | 11.319681 | 14.417368 | 0.000000 |
+| Mean Baseline | Testing | 11.779823 | 15.279584 | -0.001476 |
+| Linear Regression | Training | 3.553897 | 4.812249 | 0.888590 |
+| Linear Regression | Testing | 3.586095 | 4.934962 | 0.895532 |
+| kNN Regression (K=5) | Training | 4.695440 | 6.092210 | 0.821443 |
+| kNN Regression (K=5) | Testing | 5.828417 | 7.639307 | 0.749663 |
+
+### 13.2 Interpretation
+
+Linear Regression achieved the lowest testing MAE and RMSE
+and the highest testing R² among the evaluated models.
+
+Its testing MAE of approximately 3.59 minutes indicates
+substantially better predictive performance than the
+mean baseline.
+
+The training and testing metrics for Linear Regression
+are comparable, suggesting no substantial generalisation
+gap on the current data split.
+
+The kNN model also improved upon the mean baseline but
+performed less effectively than Linear Regression.
+
+These results represent observed performance on the
+current data split and do not establish performance
+on unseen real-world datasets.
+
+### 13.3 Comparison Report
+
+The regression comparison results are saved in:
+
+`reports/eta_regression_comparison.csv`
+
+The generated report contains:
+
+- Six rows and five columns.
+- Training and testing metrics for all three models.
+- MAE, RMSE and R² recorded to six decimal places.
+- No missing values.
+- No duplicate rows.
+
+The comparison table and saved CSV were successfully
+validated.
+
+## 14. Next Steps
+
 - Analyse residuals and prediction errors.
-- Select models using training-set validation rather
-  than repeatedly tuning against the held-out test set.
-
+- Examine model assumptions and limitations.
+- Evaluate model performance across relevant subgroups.
+- Perform model selection using training-set validation.
+- Avoid repeatedly tuning against the held-out test set.
+- Document final model selection and reproducibility.
