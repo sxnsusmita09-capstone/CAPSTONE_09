@@ -1,0 +1,25 @@
+{
+  "customer_count": 1800,
+  "features": [
+    "monthly_orders",
+    "avg_order_value_inr",
+    "promo_share",
+    "late_night_share"
+  ],
+  "random_seed": 42,
+  "tested_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "selected_k": 3,
+  "selection_criterion": "Maximum Dunn index",
+  "selected_dunn_index": 0.33418249306122866,
+  "pc1_explained_variance_pct": 53.410529322183194,
+  "pc2_explained_variance_pct": 40.45734959036641,
+  "combined_explained_variance_pct": 93.86787891254961,
+  "manual_wcss_verified": true
+}

@@ -1,0 +1,26 @@
+{
+  "original_order_count": 12400,
+  "unique_order_count": 12000,
+  "ground_truth_anomalies": 120,
+  "ground_truth_prevalence": 0.01,
+  "features": [
+    "items",
+    "order_value_inr"
+  ],
+  "missing_or_invalid_values": {
+    "items": 25,
+    "order_value_inr": 0
+  },
+  "contamination_levels": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "recommended_candidate": "Z-score",
+  "candidate_precision": 1.0,
+  "candidate_recall": 1.0,
+  "candidate_f1": 1.0,
+  "selection_criterion": "Highest F1",
+  "evaluation_scope": "Retrospective full dataset",
+  "random_seed": 42
+}

@@ -1,0 +1,4 @@
+method,flagged_orders,true_positives,false_positives,false_negatives,true_negatives,precision,recall,f1,contamination
+Isolation Forest (0.5%),60,60,0,60,11880,1.0,0.5,0.6666666666666666,0.005
+Isolation Forest (1%),120,120,0,0,11880,1.0,1.0,1.0,0.01
+Isolation Forest (2%),239,120,119,0,11761,0.502092050209205,1.0,0.6685236768802229,0.02

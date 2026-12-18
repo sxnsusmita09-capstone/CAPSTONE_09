@@ -1,0 +1,29 @@
+{
+  "original_interactions": 19694,
+  "unique_user_item_pairs": 19694,
+  "users": 2996,
+  "restaurants": 80,
+  "training_interactions": 16366,
+  "test_interactions": 3328,
+  "global_mean_rating": 2.932298667970182,
+  "baseline_rmse": 1.1831278497912874,
+  "recommender_rmse": 0.9526654500396711,
+  "rmse_improvement_pct": 19.479078257879873,
+  "beats_global_mean": true,
+  "maximum_neighbors": 10,
+  "minimum_common_users": 2,
+  "positive_similarity_only": true,
+  "test_fallback_count": 430,
+  "test_fallback_pct": 12.920673076923078,
+  "recommendation_users": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "recommendations_generated": 25,
+  "train_test_overlap": false,
+  "previously_rated_items_excluded": true,
+  "random_seed": 42
+}
