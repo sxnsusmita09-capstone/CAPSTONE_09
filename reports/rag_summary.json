@@ -1,0 +1,31 @@
+{
+  "backend": "deterministic_extractive_stub",
+  "thresholds_tested": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "selected_threshold": 0.3,
+  "calibration_supported_questions": 8,
+  "calibration_unsupported_questions": 6,
+  "held_out_supported_questions": 8,
+  "golden_questions": 16,
+  "answered_questions": 15,
+  "correct_citations": 12,
+  "overall_citation_accuracy": 0.75,
+  "held_out_citation_accuracy": 1.0,
+  "guardrail_tests": 15,
+  "guardrail_tests_passed": 15,
+  "guardrail_pass_rate": 1.0,
+  "semantic_injection_threshold": 0.65,
+  "limitations": [
+    "Extractive stub, not generative LLM.",
+    "Small synthetic calibration and test sets.",
+    "Similarity does not guarantee answer relevance.",
+    "Guardrails are heuristic and not exhaustive.",
+    "Full golden-set results include calibration questions."
+  ]
+}

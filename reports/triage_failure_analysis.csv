@@ -1,0 +1,23 @@
+ticket_id,text,category,zero_shot_raw_output,zero_shot_prediction,zero_shot_correct,few_shot_raw_output,few_shot_prediction,few_shot_correct
+9,pizza was soggy and undercooked please help,food_quality,food_quality,food_quality,True,wrong_item,wrong_item,False
+15,OTP not coming to my number,account,payment_failure,payment_failure,False,account,account,True
+24,still waiting for my order since long,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+48,food arrived after an hour very disappointed,delivery_delay,wrong_item,wrong_item,False,delivery_delay,delivery_delay,True
+121,cannot log in to my account order placed yesterday,account,account,account,True,payment_failure,payment_failure,False
+143,my order is very late urgent,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+160,still waiting for my order since long please help,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+193,my order is very late please help,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+200,rider has not reached yet order placed yesterday,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+202,still waiting for my order since long please help,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+215,pizza was soggy and undercooked,food_quality,food_quality,food_quality,True,delivery_delay,delivery_delay,False
+238,my order is very late very disappointed,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+352,pizza was soggy and undercooked order placed yesterday,food_quality,wrong_item,wrong_item,False,wrong_item,wrong_item,False
+361,pizza was soggy and undercooked very disappointed,food_quality,food_quality,food_quality,True,wrong_item,wrong_item,False
+424,my order is very late this is the third time,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False
+435,the food was cold and stale urgent,food_quality,food_quality,food_quality,True,delivery_delay,delivery_delay,False
+459,OTP not coming to my number please help,account,payment_failure,payment_failure,False,account,account,True
+486,pizza was soggy and undercooked urgent,food_quality,food_quality,food_quality,True,delivery_delay,delivery_delay,False
+543,OTP not coming to my number,account,payment_failure,payment_failure,False,account,account,True
+548,pizza was soggy and undercooked,food_quality,food_quality,food_quality,True,delivery_delay,delivery_delay,False
+557,pizza was soggy and undercooked this is the third time,food_quality,food_quality,food_quality,True,delivery_delay,delivery_delay,False
+593,my order is very late order placed yesterday,delivery_delay,delivery_delay,delivery_delay,True,wrong_item,wrong_item,False

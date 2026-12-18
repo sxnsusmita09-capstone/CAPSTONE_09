@@ -1,0 +1,13 @@
+ticket_id,text,category
+55,OTP not coming to my number this is the third time,account
+198,want to delete my account,account
+320,food arrived after an hour urgent,delivery_delay
+21,food arrived after an hour this is the third time,delivery_delay
+364,found a hair in my food this is the third time,food_quality
+346,found a hair in my food order placed yesterday,food_quality
+454,wallet balance deducted without order,payment_failure
+212,payment failed twice on UPI order placed yesterday,payment_failure
+393,I want my money back order placed yesterday,refund
+474,how do I get a refund for cancelled order urgent,refund
+485,you sent the wrong order please help,wrong_item
+83,my order has someone else's food,wrong_item

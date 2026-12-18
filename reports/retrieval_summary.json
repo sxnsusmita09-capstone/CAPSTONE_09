@@ -1,0 +1,24 @@
+{
+  "documents": 18,
+  "golden_questions": 16,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "normalized_embeddings": true,
+  "vector_database": "ChromaDB",
+  "distance_metric": "cosine",
+  "rrf_k": 60,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "retrieval_methods": [
+    "Dense",
+    "BM25",
+    "Hybrid RRF",
+    "Cross-encoder reranked"
+  ],
+  "reranking_candidate_count": 18,
+  "evaluation_rows": 64,
+  "recommended_candidate": "Cross-encoder reranked",
+  "best_hit_rate_at_3": 0.875,
+  "best_mrr": 0.8559027777777777,
+  "random_seed": 42,
+  "evaluation_limitation": "Small synthetic golden set; no independent external validation."
+}

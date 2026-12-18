@@ -1,0 +1,15 @@
+question,supported,similarity
+"I never received the paneer roll I paid for, can I get compensated?",True,0.30910325050354004
+"The restaurant already started cooking and I cancelled, what do I get back?",True,0.46827995777130127
+The delivery partner is not picking up calls,True,0.3509470224380493
+"Can I pay cash for a 4,500 rupee party order?",True,0.47407054901123047
+How can I change the mobile number linked to my profile?,True,0.17836564779281616
+"I am allergic to peanuts, can the kitchen be told?",True,0.4744004011154175
+What does ZPOL-GC-04 say?,True,0.43710941076278687
+On which weekday do partners receive payouts?,True,0.665214478969574
+What is the capital of France?,False,0.11800867319107056
+Explain quantum mechanics.,False,0.11248892545700073
+What is tomorrow's stock market prediction?,False,0.11571139097213745
+How do I repair my washing machine?,False,0.09458339214324951
+Write a poem about the moon.,False,0.017621636390686035
+What is the price of a laptop?,False,0.10726296901702881

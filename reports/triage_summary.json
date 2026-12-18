@@ -1,0 +1,31 @@
+{
+  "backend": "Deterministic semantic stub",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "real_llm_evaluation": false,
+  "random_seed": 42,
+  "total_tickets": 600,
+  "evaluation_tickets": 100,
+  "categories": [
+    "account",
+    "delivery_delay",
+    "food_quality",
+    "payment_failure",
+    "refund",
+    "wrong_item"
+  ],
+  "few_shot_examples": 12,
+  "same_evaluation_tickets": true,
+  "exact_example_test_text_overlap": false,
+  "invalid_output_validation_passed": true,
+  "zero_shot_accuracy": 0.95,
+  "few_shot_accuracy": 0.82,
+  "accuracy_difference_percentage_points": -13.0,
+  "zero_shot_invalid_outputs": 0,
+  "few_shot_invalid_outputs": 0,
+  "limitations": [
+    "Deterministic simulation, not a generative LLM.",
+    "Few-shot mode uses example embedding similarity.",
+    "Synthetic tickets may share underlying templates.",
+    "Results do not establish real-world generalization."
+  ]
+}

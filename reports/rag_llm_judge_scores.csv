@@ -1,0 +1,17 @@
+﻿row_id,correctness,relevance,faithfulness,completeness,citation_quality,judge_reason
+1,1,1,5,1,1,Partner payout policy is unrelated to missing food
+2,4,5,5,4,5,Correct policy but refund depends on cancellation stage
+3,1,2,5,1,1,Incorrect cancellation stage and refund entitlement
+4,5,5,5,5,5,Correct delay compensation
+5,1,1,5,1,1,Payment policy unrelated to unreachable rider
+6,5,5,5,5,5,Correct payment reversal timeline
+7,5,5,5,5,5,Correct cash on delivery limit
+8,5,5,5,5,5,Correct deletion timeline and retention exception
+9,1,2,5,1,1,Unnecessary refusal despite available policy
+10,5,5,5,5,5,Correct food quality complaint deadline
+11,5,5,5,5,5,Correct allergy procedure and safety limitation
+12,5,5,5,5,5,Correct promo code restriction
+13,5,5,5,5,5,Correct gift card policy
+14,5,5,5,5,5,Correct dispute form and deadline
+15,5,5,5,5,5,Correct partner payout weekday
+16,5,5,5,5,5,Correct Gold delivery eligibility

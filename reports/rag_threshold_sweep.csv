@@ -1,0 +1,7 @@
+threshold,supported_accepted,supported_refused,unsupported_accepted,unsupported_refused,supported_acceptance_rate,unsupported_refusal_rate,balanced_accuracy
+0.2,7,1,0,6,0.875,1.0,0.9375
+0.3,7,1,0,6,0.875,1.0,0.9375
+0.4,5,3,0,6,0.625,1.0,0.8125
+0.5,1,7,0,6,0.125,1.0,0.5625
+0.6,1,7,0,6,0.125,1.0,0.5625
+0.7,0,8,0,6,0.0,1.0,0.5
