@@ -1,0 +1,13 @@
+{
+    "selected_model": "Lasso",
+    "selection_method": "Lowest training CV MAE subject to size limit",
+    "cv_folds": 3,
+    "cv_mae": 3.5630618185731664,
+    "baseline_test_mae": 11.779822847222222,
+    "selected_test_mae": 3.5825139713502887,
+    "mae_improvement_percentage": 69.58770927361547,
+    "meets_30_percent_mae_target": true,
+    "model_size_bytes": 2059,
+    "logged_configurations": 29,
+    "serialization_verified": true
+}

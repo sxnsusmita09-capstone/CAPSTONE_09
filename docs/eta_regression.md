@@ -730,3 +730,160 @@ and non-zero file size.
 - Perform model selection using training-set validation.
 - Avoid repeatedly tuning against the held-out test set.
 - Document final model selection and reproducibility.
+
+
+
+## 17. Extreme Residual and Prediction Error Analysis
+
+Absolute residual thresholds were calculated using the
+95th and 99th percentiles of training residuals for each
+model. The same model-specific thresholds were applied
+to the corresponding testing residuals.
+
+The analysis includes the Mean Baseline, Linear
+Regression and kNN Regression on both training and
+testing datasets.
+
+The generated report is:
+
+- `reports/eta_extreme_residual_summary.csv`
+
+Linear Regression demonstrated lower testing P95 and
+P99 absolute residuals than the baseline and kNN models.
+However, kNN demonstrated a lower maximum absolute
+testing residual.
+
+These results are descriptive and were not used for
+hyperparameter selection.
+
+## 18. Advanced Regression Models
+
+The following eight regression approaches were evaluated:
+
+1. Mean Baseline
+2. Linear Regression
+3. kNN Regression
+4. Ridge Regression
+5. Lasso Regression
+6. ElasticNet Regression
+7. Random Forest Regression
+8. XGBoost Regression
+
+The advanced implementation is available in:
+
+`src/eta_advanced.py`
+
+## 19. Hyperparameter Optimization
+
+GridSearchCV and RandomizedSearchCV were implemented
+using three-fold shuffled cross-validation on training
+data.
+
+Preprocessing was included within each model pipeline
+to prevent leakage between cross-validation folds.
+
+A total of 29 model and hyperparameter configurations
+were evaluated and recorded.
+
+Model selection was based on the lowest cross-validation
+MAE, subject to the serialized model size requirement.
+
+The test dataset was excluded from hyperparameter
+optimization and final model selection.
+
+Experiment report:
+
+- `reports/eta_hyperparameter_runs.csv`
+
+## 20. Final Model Selection
+
+Lasso Regression was selected as the final ETA model.
+
+| Metric | Result |
+|---|---:|
+| Training cross-validation MAE | 3.563062 minutes |
+| Mean baseline test MAE | 11.779823 minutes |
+| Selected model test MAE | 3.582514 minutes |
+| MAE improvement | 69.587709% |
+| Required MAE improvement | 30% |
+| Hyperparameter configurations | 29 |
+| Serialized pipeline size | 2059 bytes |
+| Maximum permitted size | 25 MB |
+| Serialization verification | Passed |
+
+The selected model exceeded the required MAE
+improvement target and satisfied the model size limit.
+
+## 21. Subgroup Error Analysis
+
+Prediction performance was evaluated across cities
+and delivery distance bands using the test dataset.
+
+| Distance band | Samples | MAE | RMSE |
+|---|---:|---:|---:|
+| 0-3 km | 944 | 2.856113 | 3.687887 |
+| 3-6 km | 918 | 4.113723 | 5.883508 |
+| 6-10 km | 431 | 3.696141 | 4.686413 |
+| Above 10 km | 107 | 4.975971 | 6.307793 |
+
+The lowest MAE was observed for deliveries within
+3 km. Deliveries above 10 km demonstrated the highest
+MAE and an average underprediction of 1.375213 minutes.
+
+The smaller sample size of long-distance deliveries
+should be considered when interpreting these results.
+
+City-wise and distance-wise results are available in:
+
+- `reports/eta_subgroup_errors.csv`
+
+## 22. Model Serialization and Reproducibility
+
+The final preprocessing and regression pipeline was
+serialized using Joblib.
+
+Model artifact:
+
+- `models/eta_pipeline.joblib`
+
+The serialized pipeline was reloaded and its predictions
+were compared against the original fitted pipeline.
+
+Prediction equivalence was successfully verified.
+
+Python dependencies are recorded in `requirements.txt`.
+
+To reproduce the ETA regression experiments, execute
+the following commands from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.eta_regression
+python -m src.eta_advanced
+```
+
+## 23. Generated Deliverables
+
+- `src/eta_regression.py`
+- `src/eta_advanced.py`
+- `reports/eta_extreme_residual_summary.csv`
+- `reports/eta_hyperparameter_runs.csv`
+- `reports/eta_advanced_comparison.csv`
+- `reports/eta_subgroup_errors.csv`
+- `reports/eta_final_model_summary.json`
+- `models/eta_pipeline.joblib`
+- `requirements.txt`
+
+## 24. Conclusion
+
+Lasso Regression achieved a test MAE of approximately
+3.58 minutes, representing a 69.59% improvement over
+the mean baseline.
+
+The model provides a compact, reproducible ETA
+prediction pipeline suitable for subsequent integration
+into the application serving layer.
+
+Subgroup performance differences and previously
+identified regression assumption violations should
+be considered when interpreting predictions.

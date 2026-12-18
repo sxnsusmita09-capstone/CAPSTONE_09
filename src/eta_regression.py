@@ -1059,3 +1059,95 @@ if __name__ == "__main__":
 
     print("Assumption diagnostic plots saved successfully.")
     print(f"Diagnostic plot file: {assumption_plot_path}")
+
+        # Extreme residual and prediction error analysis
+    print("\n--- Extreme Residual and Prediction Error Analysis ---")
+
+    extreme_summary_rows = []
+
+    for (model_name, dataset_name), residuals in residual_sets.items():
+        absolute_residuals = np.abs(residuals)
+
+        training_absolute_residuals = np.abs(
+            residual_sets[(model_name, "Training")]
+        )
+
+        threshold_95 = np.percentile(
+            training_absolute_residuals, 95
+        )
+
+        threshold_99 = np.percentile(
+            training_absolute_residuals, 99
+        )
+
+        extreme_95_count = int(
+            np.sum(absolute_residuals > threshold_95)
+        )
+
+        extreme_99_count = int(
+            np.sum(absolute_residuals > threshold_99)
+        )
+
+        extreme_summary_rows.append({
+            "model": model_name,
+            "dataset": dataset_name,
+            "n_samples": len(residuals),
+            "training_p95_threshold": threshold_95,
+            "training_p99_threshold": threshold_99,
+            "absolute_residual_p95": np.percentile(
+                absolute_residuals, 95
+            ),
+            "absolute_residual_p99": np.percentile(
+                absolute_residuals, 99
+            ),
+            "maximum_absolute_residual": np.max(
+                absolute_residuals
+            ),
+            "maximum_residual": np.max(residuals),
+            "minimum_residual": np.min(residuals),
+            "extreme_p95_count": extreme_95_count,
+            "extreme_p95_percentage": (
+                100 * extreme_95_count / len(residuals)
+            ),
+            "extreme_p99_count": extreme_99_count,
+            "extreme_p99_percentage": (
+                100 * extreme_99_count / len(residuals)
+            ),
+        })
+
+    extreme_summary_df = pd.DataFrame(extreme_summary_rows)
+
+    assert len(extreme_summary_df) == 6
+
+    print("\nExtreme residual summary:")
+    print(extreme_summary_df.round(6).to_string(index=False))
+
+        # Save extreme residual summary
+    extreme_summary_path = (
+        residual_summary_path.parent
+        / "eta_extreme_residual_summary.csv"
+    )
+
+    extreme_summary_df.to_csv(
+        extreme_summary_path,
+        index=False,
+        float_format="%.6f",
+    )
+
+    # Validate saved extreme residual summary
+    assert extreme_summary_path.is_file()
+    assert extreme_summary_path.stat().st_size > 0
+
+    saved_extreme_summary = pd.read_csv(
+        extreme_summary_path
+    )
+
+    pd.testing.assert_frame_equal(
+        saved_extreme_summary,
+        extreme_summary_df.round(6),
+        check_dtype=False,
+    )
+
+    print("\nExtreme residual summary CSV saved successfully.")
+    print(f"Extreme residual summary file: {extreme_summary_path}")
+    

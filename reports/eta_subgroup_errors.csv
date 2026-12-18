@@ -1,0 +1,10 @@
+dimension,group,n_samples,MAE,RMSE,mean_residual
+city,Bengaluru,458,3.612972,4.918241,0.527385
+city,Delhi,463,3.294270,4.233513,-0.329411
+city,Hyderabad,470,3.710900,5.009385,0.120473
+city,Mumbai,531,3.482858,4.716324,-0.225592
+city,Pune,478,3.816998,5.668101,0.067562
+distance_band,0-3 km,944,2.856113,3.687887,-0.261064
+distance_band,3-6 km,918,4.113723,5.883508,0.072306
+distance_band,6-10 km,431,3.696141,4.686413,0.211305
+distance_band,Above 10 km,107,4.975971,6.307793,1.375213
