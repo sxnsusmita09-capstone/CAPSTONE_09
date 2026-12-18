@@ -1,0 +1,20 @@
+{
+  "model": "PyTorch MLP 64-32",
+  "seed": 42,
+  "input_dimension": 23,
+  "manual_parameters": 3841,
+  "automatic_parameters": 3841,
+  "training_records": 7680,
+  "validation_records": 1920,
+  "test_records": 2400,
+  "epochs_completed": 29,
+  "best_epoch": 14,
+  "early_stopping_triggered": true,
+  "best_validation_loss": 0.10668537020683289,
+  "test_mae": 3.721416711807251,
+  "test_rmse": 5.063838640471613,
+  "test_r2": 0.8900038599967957,
+  "model_size_bytes": 22133,
+  "preprocessor_size_bytes": 5574,
+  "serialization_verified": true
+}
