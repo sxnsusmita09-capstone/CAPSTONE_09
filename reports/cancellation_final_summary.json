@@ -1,0 +1,51 @@
+{
+  "selected_model": "XGBoost",
+  "training_records": 9600,
+  "testing_records": 2400,
+  "number_of_predictors": 14,
+  "training_cancellation_rate": 0.0653125,
+  "no_skill_pr_baseline": 0.0653125,
+  "no_skill_roc_auc": 0.5,
+  "selected_cv_average_precision": 0.27030298056858576,
+  "optimized_threshold": 0.14879263937473297,
+  "false_positive_cost": 1.0,
+  "false_negative_cost": 5.0,
+  "default_threshold_results": {
+    "threshold": 0.5,
+    "accuracy": 0.9366666666666666,
+    "precision": 1.0,
+    "recall": 0.03184713375796178,
+    "f1": 0.06172839506172839,
+    "roc_auc": 0.790366916464812,
+    "average_precision": 0.3450347346250724,
+    "tn": 2243,
+    "fp": 0,
+    "fn": 152,
+    "tp": 5,
+    "business_cost": 760.0
+  },
+  "optimized_threshold_results": {
+    "threshold": 0.14879263937473297,
+    "accuracy": 0.89,
+    "precision": 0.27800829875518673,
+    "recall": 0.4267515923566879,
+    "f1": 0.33668341708542715,
+    "roc_auc": 0.790366916464812,
+    "average_precision": 0.3450347346250724,
+    "tn": 2069,
+    "fp": 174,
+    "fn": 90,
+    "tp": 67,
+    "business_cost": 624.0
+  },
+  "manual_gini": {
+    "class_0_count": 8973,
+    "class_1_count": 627,
+    "p0": 0.9346875,
+    "p1": 0.0653125,
+    "formula": "1 - p0^2 - p1^2",
+    "root_gini": 0.12209355468749997
+  },
+  "model_size_bytes": 18035,
+  "serialization_verified": true
+}

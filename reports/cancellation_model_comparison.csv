@@ -1,0 +1,8 @@
+model,cv_average_precision,best_parameters
+XGBoost,0.27030298056858576,"{""model__max_depth"": 2, ""model__scale_pos_weight"": 1}"
+Logistic Regression,0.2666270714236783,"{""model__C"": 10, ""model__class_weight"": null}"
+Logistic Regression + SMOTE,0.2597921981976964,"{""model__C"": 10}"
+Random Forest,0.25338348059178323,"{""model__max_depth"": 10, ""model__min_samples_leaf"": 15}"
+kNN,0.21322486272336963,"{""model__n_neighbors"": 75, ""model__weights"": ""distance""}"
+Pruned Decision Tree,0.16710384051206204,"{""model__ccp_alpha"": 0, ""model__max_depth"": 5}"
+Dummy,0.0653125,{}

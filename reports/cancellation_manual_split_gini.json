@@ -1,0 +1,24 @@
+{
+  "split_feature": "numeric__distance_km",
+  "split_threshold_transformed": 1.5388399958610535,
+  "parent": {
+    "class_0": 8973,
+    "class_1": 627,
+    "records": 9600,
+    "gini": 0.12209355468749994
+  },
+  "left_child": {
+    "class_0": 8355,
+    "class_1": 481,
+    "records": 8836,
+    "gini": 0.1029461505782856
+  },
+  "right_child": {
+    "class_0": 618,
+    "class_1": 146,
+    "records": 764,
+    "gini": 0.30916093308845694
+  },
+  "weighted_child_gini": 0.11935741035305342,
+  "gini_reduction": 0.002736144334446522
+}
