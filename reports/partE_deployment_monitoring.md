@@ -207,3 +207,30 @@ provide a foundation for controlled deployment.
 
 Further container testing, security validation and
 stakeholder approval are required before production use.
+
+## Docker Deployment Verification
+
+Docker Desktop was installed and configured using WSL 2.
+
+The Docker image `zomato-capstone:latest` was successfully built and deployed using the container `zomato-capstone-api`.
+
+The container was healthy and the API was accessible at http://127.0.0.1:8000.
+
+### Verification Results
+
+- Total functional tests: 39
+- Passed: 39
+- Failed: 0
+- Pass rate: 100%
+- Health endpoint: HTTP 200
+- Required model and data artifacts: Available
+- Deployment environment: Local Docker container
+
+### Reproducible Evidence
+
+- `scripts/verify_docker_api.py`
+- `reports/docker_api_verification.json`
+- `reports/docker_deployment_evidence.txt`
+
+The local containerized deployment was successfully verified. Public cloud deployment was not evaluated.
+
