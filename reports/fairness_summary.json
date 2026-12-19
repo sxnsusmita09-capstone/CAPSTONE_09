@@ -1,0 +1,19 @@
+{
+  "records": 2400,
+  "cities": 5,
+  "cancellation_threshold": 0.14879263937473297,
+  "subgroup_disparities": {
+    "eta_mae_gap": 0.5227278439161829,
+    "eta_rmse_gap": 1.4345881879436,
+    "true_positive_rate_gap": 0.27428571428571424,
+    "false_positive_rate_gap": 0.024554397635270744,
+    "predicted_positive_rate_gap": 0.02255819534437245
+  },
+  "limitations": [
+    "Synthetic data only",
+    "City is a geographic subgroup",
+    "Protected demographic attributes unavailable",
+    "Observed disparities do not establish discrimination",
+    "No causal fairness claims"
+  ]
+}

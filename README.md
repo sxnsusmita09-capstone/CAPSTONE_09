@@ -358,8 +358,111 @@ statistical associations rather than established causal effects.
 - [x] Effect size estimation and confidence intervals
 - [x] Post-hoc pairwise comparisons
 - [x] Hypothesis testing reports and documentation
-- [ ] Machine learning model development
-- [ ] Model evaluation
-- [ ] Application development
-- [ ] Deployment
+- [x] Machine learning model development
+- [x] Model evaluation
+- [x] Application development
+- [ ] Deployment (Docker configuration completed; runtime verification pending)
 - [ ] Final documentation
+
+
+---
+
+## Capstone Implementation Summary
+
+### Part A - Data Preparation and Statistical Analysis
+
+- Synthetic dataset generation and validation.
+- Data cleaning and feature engineering.
+- Exploratory data analysis and visualizations.
+- Hypothesis testing and business insights.
+
+### Part B - Predictive Machine Learning
+
+- Delivery ETA regression and model optimization.
+- Cancellation risk classification.
+- Data leakage and business-cost analysis.
+- SHAP model explainability.
+- PyTorch neural network challenger.
+
+### Part C - Customer Intelligence
+
+- K-Means customer segmentation.
+- PCA visualization and customer profiling.
+- Anomaly detection and evaluation.
+- Restaurant recommendation system.
+
+### Part D - Intelligent Support Assistant
+
+- Automated support ticket classification.
+- Knowledge-base retrieval.
+- Retrieval-augmented support assistant.
+- Golden-set evaluation and judge assessment.
+- Failure analysis and documentation.
+
+### Part E - Deployment and Responsible AI
+
+- FastAPI application and automated tests.
+- API benchmarking and monitoring.
+- Docker configuration.
+- Automated release gates.
+- KS and PSI drift detection.
+- City-level fairness assessment.
+- Privacy assessment, model cards and human oversight.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | Application health |
+| POST | /predict/eta | Delivery ETA prediction |
+| POST | /predict/cancellation | Cancellation risk |
+| POST | /recommend | Restaurant recommendations |
+| POST | /support | Customer support |
+| GET | /metrics | Application monitoring |
+
+## Run the API Locally
+
+Activate the Python environment and run:
+
+    python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+Interactive API documentation:
+
+http://127.0.0.1:8000/docs
+
+## API Benchmark Results
+
+| Endpoint | Requests | Errors | P95 latency |
+|---|---:|---:|---:|
+| /health | 100 | 0 | 6.90 ms |
+| /predict/eta | 100 | 0 | 30.24 ms |
+| /predict/cancellation | 100 | 0 | 18.31 ms |
+| /recommend | 30 | 0 | 77.01 ms |
+| /support | 30 | 0 | 185.80 ms |
+| /metrics | 30 | 0 | 7.72 ms |
+
+Total benchmark requests: 390.
+Total recorded errors: 0.
+
+First-request latency is recorded separately.
+Local results are not production performance guarantees.
+
+## Documentation and Evidence
+
+- reports/: Evaluation results, reports and visualizations.
+- docs/: Technical documentation and responsible AI.
+- models/: Trained model artifacts.
+- src/: Machine learning implementation.
+- api/: FastAPI application.
+- tests/: Automated tests.
+- scripts/: Benchmarking and validation scripts.
+
+## Limitations
+
+- All datasets are synthetic.
+- Docker runtime verification remains pending.
+- Local benchmark results may not generalize to production.
+- Geographic fairness disparities require further investigation.
+- Human oversight is required for consequential decisions.
+- Production readiness requires additional validation.
+

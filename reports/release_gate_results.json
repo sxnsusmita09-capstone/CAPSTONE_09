@@ -1,0 +1,50 @@
+{
+  "normal_run": {
+    "status": "PASS",
+    "gates": {
+      "data_nonempty": true,
+      "data_unique_orders": true,
+      "data_valid_distance": true,
+      "data_valid_items": true,
+      "data_valid_target": true,
+      "data_no_leakage": true,
+      "model_feature_schema": true,
+      "model_eta_mae": true,
+      "model_cancellation_ap": true,
+      "output_eta_finite": true,
+      "output_eta_positive": true,
+      "output_probability_valid": true,
+      "output_count": true
+    },
+    "failed_gates": [],
+    "metrics": {
+      "eta_mae": 3.5378190099706406,
+      "cancellation_average_precision": 0.3450347346250724
+    }
+  },
+  "deliberately_corrupted_run": {
+    "status": "FAIL",
+    "gates": {
+      "data_nonempty": true,
+      "data_unique_orders": true,
+      "data_valid_distance": false,
+      "data_valid_items": true,
+      "data_valid_target": true,
+      "data_no_leakage": true,
+      "model_feature_schema": true,
+      "model_eta_mae": true,
+      "model_cancellation_ap": true,
+      "output_eta_finite": true,
+      "output_eta_positive": true,
+      "output_probability_valid": true,
+      "output_count": true
+    },
+    "failed_gates": [
+      "data_valid_distance"
+    ],
+    "metrics": {
+      "eta_mae": 3.570610124924041,
+      "cancellation_average_precision": 0.3450404943053611
+    }
+  }
+}
