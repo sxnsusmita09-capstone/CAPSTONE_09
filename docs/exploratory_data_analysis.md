@@ -1,4 +1,4 @@
-﻿# Exploratory Data Analysis (EDA)
+# Exploratory Data Analysis (EDA)
 
 ## 1. Introduction
 
@@ -24,20 +24,22 @@ Zomato operational data.
 
 ## 3. Dataset Overview
 
+EDA uses only the 80% training split, with preprocessing parameters fitted on training data. The 2,400 test orders are excluded.
+
 | Attribute | Description |
 |---|---|
-| Dataset | orders_features.csv |
-| Total records | 12,000 |
-| Unique orders | 12,000 |
-| Total columns | 33 |
+| Dataset | orders_train.csv |
+| Total records | 9,600 |
+| Unique orders | 9,600 |
+| Total columns after feature derivation | 38 |
 | Unique cities | 5 |
 | Analysis period | January-April 2026 |
-| Cancelled orders | 784 |
-| Non-cancelled orders | 11,216 |
+| Cancelled orders | 627 |
+| Non-cancelled orders | 8,973 |
 
 ### Input Dataset
 
-`data/processed/orders_features.csv`
+`data/processed/orders_train.csv`
 
 ### Analysis Script
 
@@ -178,10 +180,10 @@ to identify changes in demand and operational outcomes.
 
 | Month | Orders | Average Delivery Time (min) | Cancellation Rate |
 |---|---:|---:|---:|
-| January 2026 | 3,176 | 53.76 | 6.36% |
-| February 2026 | 2,763 | 54.09 | 6.44% |
-| March 2026 | 3,066 | 53.40 | 6.29% |
-| April 2026 | 2,995 | 54.26 | 7.05% |
+| January 2026 | 2,520 | 53.50 | 6.35% |
+| February 2026 | 2,183 | 54.23 | 6.50% |
+| March 2026 | 2,461 | 53.13 | 6.22% |
+| April 2026 | 2,436 | 54.20 | 7.06% |
 
 ## 9. City-wise Analysis
 
@@ -227,18 +229,18 @@ feature engineering and exploratory data analysis.
 | Total orders after cleaning | 12,000 |
 | Unique cities | 5 |
 | Missing city values | 0 |
-| Orders represented in city summary | 12,000 |
+| Orders represented in city summary | 9,600 |
 
 ### 9.4 Corrected City Distribution
 
 | City | Total Orders |
 |---|---:|
-| Mumbai | 2,652 |
-| Pune | 2,443 |
-| Bengaluru | 2,416 |
-| Delhi | 2,319 |
-| Hyderabad | 2,170 |
-| Total | 12,000 |
+| Mumbai | 2,121 |
+| Pune | 1,965 |
+| Bengaluru | 1,958 |
+| Delhi | 1,856 |
+| Hyderabad | 1,700 |
+| Total | 9,600 |
 
 ### 9.5 Evaluated City Metrics
 
@@ -263,25 +265,25 @@ numerical variables.
 
 | Feature | Pearson Correlation |
 |---|---:|
-| distance_km | 0.800 |
-| is_long_distance | 0.648 |
-| prep_time_min | 0.371 |
-| rider_load | 0.190 |
-| cancelled | 0.172 |
-| is_peak_hour | 0.097 |
+| distance_km | 0.780 |
+| is_long_distance | 0.630 |
+| prep_time_min | 0.368 |
+| rider_load | 0.187 |
+| cancelled | 0.169 |
+| is_peak_hour | 0.101 |
 | order_hour | 0.080 |
 
 ### 10.2 Cancellation Correlations
 
 | Feature | Pearson Correlation |
 |---|---:|
-| delivery_time_min | 0.172 |
-| distance_km | 0.159 |
-| rider_load | 0.158 |
+| delivery_time_min | 0.169 |
+| distance_km | 0.155 |
+| rider_load | 0.157 |
 | is_long_distance | 0.122 |
-| promo_used | -0.061 |
-| items | 0.040 |
-| value_per_item | 0.032 |
+| promo_used | -0.057 |
+| items | 0.038 |
+| value_per_item | 0.034 |
 
 ### 10.3 Interpretation
 
@@ -309,14 +311,14 @@ Correlation does not establish causation.
 
 | Metric | Value |
 |---|---:|
-| Total orders | 12,000 |
-| Cancelled orders | 784 |
+| Total orders | 9,600 |
+| Cancelled orders | 627 |
 | Cancellation rate | 6.53% |
-| Average order value | INR 1,018.38 |
-| Average recorded delivery time | 53.87 minutes |
-| Average delivery distance | 4.17 km |
-| Average preparation time | 18.21 minutes |
-| Non-cancelled order value | INR 11,371,987 |
+| Average order value | INR 1,028.37 |
+| Average recorded delivery time | 53.75 minutes |
+| Average delivery distance | 4.12 km |
+| Average preparation time | 18.17 minutes |
+| Non-cancelled order value | INR 9,179,228 |
 
 Numerical averages are calculated using available
 non-missing observations.
@@ -352,21 +354,7 @@ training dataset.
 
 ## 13. Remaining Data Quality Considerations
 
-Feature engineering retained missing values in
-some derived variables.
-
-Observed missing values include:
-
-| Feature | Missing Values |
-|---|---:|
-| value_per_item | 25 |
-| is_long_distance | 495 |
-
-These values require appropriate handling during
-model-specific preprocessing.
-
-Missing values must not automatically be replaced
-with zero without considering their meaning.
+Training-set imputation precedes EDA. The derived value_per_item and is_long_distance features have no missing values in this partition. Outlier flags and original missing-value indicators remain available. Imputation can affect descriptive distributions.
 
 ## 14. Generated Deliverables
 
@@ -405,6 +393,7 @@ activated.
 ```bash
 python src/data_cleaning.py
 python src/feature_engineering.py
+python src/data_split.py
 python src/exploratory_data_analysis.py
 ```
 
@@ -416,8 +405,7 @@ and exploratory visualizations.
 
 - The dataset is synthetically generated.
 - The analysis covers only four months.
-- Some numerical and engineered features contain
-  missing values.
+- Imputation and outliers may affect descriptive statistics.
 - Correlation does not establish causation.
 - Business findings require real-world validation.
 - Predictive usefulness must be evaluated using

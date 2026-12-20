@@ -1,4 +1,4 @@
-﻿# CAPSTONE_09
+# CAPSTONE_09
 Zomato order intelligence platform
 
 # CAPSTONE_09: Zomato Order Intelligence Platform
@@ -198,9 +198,8 @@ data only to prevent data leakage.
 
 ## Exploratory Data Analysis (EDA)
 
-Exploratory Data Analysis was performed on 12,000
-synthetic food delivery orders across five Indian
-cities from January to April 2026.
+Exploratory Data Analysis was performed on 9,600 synthetic food delivery orders from the training split across five Indian
+cities from January to April 2026. The 2,400 test orders are excluded.
 
 ### Analysis Performed
 
@@ -218,18 +217,18 @@ cities from January to April 2026.
 
 | Metric | Value |
 |---|---:|
-| Total orders | 12,000 |
+| Total orders | 9,600 |
 | Unique cities | 5 |
-| Cancelled orders | 784 |
+| Cancelled orders | 627 |
 | Cancellation rate | 6.53% |
-| Average order value | INR 1,018.38 |
-| Average delivery time | 53.87 minutes |
-| Average delivery distance | 4.17 km |
-| Average preparation time | 18.21 minutes |
-| Non-cancelled order value | INR 11,371,987 |
+| Average order value | INR 1,028.37 |
+| Average delivery time | 53.75 minutes |
+| Average delivery distance | 4.12 km |
+| Average preparation time | 18.17 minutes |
+| Non-cancelled order value | INR 9,179,228 |
 
 Delivery distance showed the strongest observed
-correlation with delivery time (r = 0.800).
+correlation with delivery time (r = 0.780).
 
 ### EDA Deliverables
 
@@ -243,6 +242,7 @@ correlation with delivery time (r = 0.800).
 
 Run the following command from the repository root:
 
+    python src/data_split.py
     python src/exploratory_data_analysis.py
 
 ### Correlation Heatmap
