@@ -8,3 +8,11 @@ __pycache__/
 *.log
 
 data/chroma_index/
+
+# Generated visual outputs and excluded submission formats
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.ipynb
+*.svg

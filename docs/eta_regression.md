@@ -1,5 +1,5 @@
-
-# ETA Prediction — Regression Modelling
+﻿
+# ETA Prediction â€” Regression Modelling
 
 ## 1. Objective
 
@@ -119,7 +119,7 @@ prediction error.
 
 RMSE penalizes larger prediction errors more heavily.
 
-### Coefficient of Determination (R²)
+### Coefficient of Determination (RÂ²)
 
 Measures model performance relative to predicting
 the mean of the evaluated target values.
@@ -128,7 +128,7 @@ Higher values generally indicate better performance.
 
 ## 8. Baseline Results
 
-| Dataset | Samples | MAE (min) | RMSE (min) | R² |
+| Dataset | Samples | MAE (min) | RMSE (min) | RÂ² |
 |---|---:|---:|---:|---:|
 | Training | 9600 | 11.319681 | 14.417368 | 0.000000 |
 | Testing | 2400 | 11.779823 | 15.279584 | -0.001476 |
@@ -144,10 +144,10 @@ prediction error of approximately 11.78 minutes.
 
 The testing RMSE is approximately 15.28 minutes.
 
-The training R² is zero because the model predicts
+The training RÂ² is zero because the model predicts
 the training target mean.
 
-The slightly negative testing R² indicates that the
+The slightly negative testing RÂ² indicates that the
 training mean performs marginally worse than using
 the testing target mean as a constant prediction.
 
@@ -164,7 +164,7 @@ Validation confirmed agreement for:
 
 - MAE
 - RMSE
-- R²
+- RÂ²
 - Prediction dimensions
 - Constant baseline prediction
 
@@ -216,11 +216,11 @@ Three regression approaches were evaluated:
 - k-Nearest Neighbours Regression (K=5)
 
 Model performance was evaluated on the training and testing
-datasets using MAE, RMSE and R².
+datasets using MAE, RMSE and RÂ².
 
 ### 13.1 Performance Results
 
-| Model | Dataset | MAE | RMSE | R² |
+| Model | Dataset | MAE | RMSE | RÂ² |
 |---|---|---:|---:|---:|
 | Mean Baseline | Training | 11.319681 | 14.417368 | 0.000000 |
 | Mean Baseline | Testing | 11.779823 | 15.279584 | -0.001476 |
@@ -232,7 +232,7 @@ datasets using MAE, RMSE and R².
 ### 13.2 Interpretation
 
 Linear Regression achieved the lowest testing MAE and RMSE
-and the highest testing R² among the evaluated models.
+and the highest testing RÂ² among the evaluated models.
 
 Its testing MAE of approximately 3.59 minutes indicates
 substantially better predictive performance than the
@@ -259,7 +259,7 @@ The generated report contains:
 
 - Six rows and five columns.
 - Training and testing metrics for all three models.
-- MAE, RMSE and R² recorded to six decimal places.
+- MAE, RMSE and RÂ² recorded to six decimal places.
 - No missing values.
 - No duplicate rows.
 
@@ -378,7 +378,7 @@ The visualization includes a horizontal zero-residual reference
 line and displays residual distributions, central tendency,
 dispersion, and potential outliers.
 
-![Comparison of Testing Residuals](../reports/figures/eta_residual_comparison.png)
+**Figure: Comparison of Testing Residuals** (generated locally; not included in the repository)
 
 The figure is saved at:
 
@@ -663,7 +663,7 @@ The following four diagnostic plots were generated:
 - Scale-location plot
 - Residuals versus observation index
 
-![Linear Regression Assumption Diagnostics](../reports/eta_regression_assumption_diagnostics.png)
+**Figure: Linear Regression Assumption Diagnostics** (generated locally; not included in the repository)
 
 The diagnostic figure provides visual evidence
 supporting the statistical assumption assessments.

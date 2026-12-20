@@ -66,7 +66,7 @@ encoded features can produce fractional category indicators.
 XGBoost was selected using training cross-validation,
 not test performance.
 
-![Model comparison](cancellation_model_comparison.png)
+**Figure: Model comparison** (generated locally; not included in the repository)
 
 ## 6. Decision Tree Pruning
 
@@ -125,9 +125,9 @@ Selected model: XGBoost
 - Test ROC-AUC: 0.790367
 - Test average precision: 0.345035
 
-![ROC curve](cancellation_roc_curve.png)
+**Figure: ROC curve** (generated locally; not included in the repository)
 
-![Precision-recall curve](cancellation_pr_curve.png)
+**Figure: Precision-recall curve** (generated locally; not included in the repository)
 
 ## 9. Business Cost Optimization
 
@@ -163,11 +163,11 @@ Business cost reduction: 17.89%.
 The optimized threshold detects 67 cancellations
 compared with only 5 at the default threshold.
 
-![Business cost](cancellation_business_cost.png)
+**Figure: Business cost** (generated locally; not included in the repository)
 
-![Default confusion matrix](cancellation_confusion_default.png)
+**Figure: Default confusion matrix** (generated locally; not included in the repository)
 
-![Optimized confusion matrix](cancellation_confusion_optimized.png)
+**Figure: Optimized confusion matrix** (generated locally; not included in the repository)
 
 ## 10. SHAP Global Feature Importance
 
@@ -185,7 +185,7 @@ their original predictors.
 | payment_mode | 0.019935 |
 | promo_used | 0.008613 |
 
-![SHAP importance](cancellation_shap_top5.png)
+**Figure: SHAP importance** (generated locally; not included in the repository)
 
 ## 11. Individual SHAP Explanations
 

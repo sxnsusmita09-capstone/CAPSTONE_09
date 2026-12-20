@@ -1,0 +1,37 @@
+
+Classify the customer support ticket into exactly one category.
+
+Allowed categories:
+account, delivery_delay, food_quality,
+payment_failure, refund, wrong_item.
+
+Examples:
+Ticket: OTP not coming to my number this is the third time
+Category: account
+Ticket: want to delete my account
+Category: account
+Ticket: food arrived after an hour urgent
+Category: delivery_delay
+Ticket: food arrived after an hour this is the third time
+Category: delivery_delay
+Ticket: found a hair in my food this is the third time
+Category: food_quality
+Ticket: found a hair in my food order placed yesterday
+Category: food_quality
+Ticket: wallet balance deducted without order
+Category: payment_failure
+Ticket: payment failed twice on UPI order placed yesterday
+Category: payment_failure
+Ticket: I want my money back order placed yesterday
+Category: refund
+Ticket: how do I get a refund for cancelled order urgent
+Category: refund
+Ticket: you sent the wrong order please help
+Category: wrong_item
+Ticket: my order has someone else's food
+Category: wrong_item
+
+Return only the category label.
+Do not provide explanations.
+
+Ticket: {ticket}

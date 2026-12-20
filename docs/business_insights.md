@@ -1,4 +1,4 @@
-
+﻿
 # Business Insights and Recommendations
 
 ## 1. Overview
@@ -223,7 +223,7 @@ development rather than removed automatically.
 - [Daily Summary](../reports/eda_daily_summary.csv)
 - [Monthly Summary](../reports/eda_monthly_summary.csv)
 - [Correlation Matrix](../reports/eda_correlation_matrix.csv)
-- [Correlation Heatmap](../reports/figures/correlation_heatmap.png)
+- Correlation Heatmap (generated locally; not included in the repository)
 - [Weather Cancellation Summary](../reports/eda_cancellation_by_weather.csv)
 - [Promotion Cancellation Summary](../reports/eda_cancellation_by_promo_used.csv)
 
@@ -554,7 +554,7 @@ Correlation does not establish causation.
 
 ### 10.5 Correlation Heatmap
 
-![Pearson Correlation Heatmap](../reports/figures/correlation_heatmap.png)
+**Figure: Pearson Correlation Heatmap** (generated locally; not included in the repository)
 
 ## 11. Business Performance Summary
 

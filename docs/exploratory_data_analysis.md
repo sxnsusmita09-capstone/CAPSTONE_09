@@ -303,7 +303,7 @@ Correlation does not establish causation.
 
 ### 10.5 Correlation Heatmap
 
-![Pearson Correlation Heatmap](../reports/figures/correlation_heatmap.png)
+**Figure: Pearson Correlation Heatmap** (generated locally; not included in the repository)
 
 ## 11. Business Performance Summary
 

@@ -1,0 +1,11 @@
+
+Classify the customer support ticket into exactly one category.
+
+Allowed categories:
+account, delivery_delay, food_quality,
+payment_failure, refund, wrong_item.
+
+Return only the category label.
+Do not provide explanations.
+
+Ticket: {ticket}

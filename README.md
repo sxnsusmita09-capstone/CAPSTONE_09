@@ -247,7 +247,7 @@ Run the following command from the repository root:
 
 ### Correlation Heatmap
 
-![Correlation Heatmap](reports/figures/correlation_heatmap.png)
+**Figure: Correlation Heatmap** (generated locally; not included in the repository)
 
 All findings are based on synthetic data and do not
 represent actual Zomato operational performance.

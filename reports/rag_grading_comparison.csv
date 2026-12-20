@@ -1,0 +1,17 @@
+row_id,correctness_student,relevance_student,faithfulness_student,completeness_student,citation_quality_student,correctness_judge,relevance_judge,faithfulness_judge,completeness_judge,citation_quality_judge,judge_reason,correctness_difference,relevance_difference,faithfulness_difference,completeness_difference,citation_quality_difference
+1,1,1,5,1,1,1,1,5,1,1,Partner payout policy is unrelated to missing food,0,0,0,0,0
+2,4,5,5,4,5,4,5,5,4,5,Correct policy but refund depends on cancellation stage,0,0,0,0,0
+3,1,2,5,1,1,1,2,5,1,1,Incorrect cancellation stage and refund entitlement,0,0,0,0,0
+4,5,5,5,5,5,5,5,5,5,5,Correct delay compensation,0,0,0,0,0
+5,1,1,5,1,1,1,1,5,1,1,Payment policy unrelated to unreachable rider,0,0,0,0,0
+6,5,5,5,5,5,5,5,5,5,5,Correct payment reversal timeline,0,0,0,0,0
+7,5,5,5,5,5,5,5,5,5,5,Correct cash on delivery limit,0,0,0,0,0
+8,5,5,5,5,5,5,5,5,5,5,Correct deletion timeline and retention exception,0,0,0,0,0
+9,1,2,5,1,1,1,2,5,1,1,Unnecessary refusal despite available policy,0,0,0,0,0
+10,5,5,5,5,5,5,5,5,5,5,Correct food quality complaint deadline,0,0,0,0,0
+11,5,5,5,5,5,5,5,5,5,5,Correct allergy procedure and safety limitation,0,0,0,0,0
+12,5,5,5,5,5,5,5,5,5,5,Correct promo code restriction,0,0,0,0,0
+13,5,5,5,5,5,5,5,5,5,5,Correct gift card policy,0,0,0,0,0
+14,5,5,5,5,5,5,5,5,5,5,Correct dispute form and deadline,0,0,0,0,0
+15,5,5,5,5,5,5,5,5,5,5,Correct partner payout weekday,0,0,0,0,0
+16,5,5,5,5,5,5,5,5,5,5,Correct Gold delivery eligibility,0,0,0,0,0

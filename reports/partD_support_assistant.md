@@ -1,4 +1,4 @@
-﻿# Part D: Intelligent Support Assistant
+# Part D: Intelligent Support Assistant
 
 ## D1. Ticket Triage
 
@@ -111,8 +111,36 @@ It is not an independently verified generative LLM judge.
 A valid citation does not necessarily imply a relevant
 or correct answer.
 
-Independent student grading and comparison with the
-judge assessment remain to be verified.
+### Student-Judge Grading Comparison
+
+All 16 answers were evaluated across five criteria
+using a 1-5 scoring scale.
+
+| Criterion | Student mean | Judge mean |
+|---|---:|---:|
+| Correctness | 3.9375 | 3.9375 |
+| Relevance | 4.1250 | 4.1250 |
+| Faithfulness | 5.0000 | 5.0000 |
+| Completeness | 3.9375 | 3.9375 |
+| Citation quality | 4.0000 | 4.0000 |
+| Overall mean | 4.2000 | 4.2000 |
+
+Exact score agreement: 100%.
+Mean absolute score difference: 0.0.
+
+The revised student scores were AI-assisted and
+identical to the judge scores. Therefore, this
+comparison is descriptive and does not constitute
+independent human validation.
+
+Independent student assessment remains outstanding.
+
+Supporting files:
+
+- reports/rag_student_grades.csv
+- reports/rag_llm_judge_scores.csv
+- reports/rag_grading_comparison.csv
+- reports/rag_grading_agreement.csv
 
 ## Limitations
 

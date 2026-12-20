@@ -1,0 +1,6 @@
+criterion,student_mean,judge_mean,mean_absolute_difference,exact_agreement_pct,within_one_point_pct
+correctness,3.9375,3.9375,0.0,100.0,100.0
+relevance,4.125,4.125,0.0,100.0,100.0
+faithfulness,5.0,5.0,0.0,100.0,100.0
+completeness,3.9375,3.9375,0.0,100.0,100.0
+citation_quality,4.0,4.0,0.0,100.0,100.0
