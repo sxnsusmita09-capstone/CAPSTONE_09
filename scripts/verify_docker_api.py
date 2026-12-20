@@ -1,12 +1,15 @@
 ﻿import json
 import math
+import os
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-BASE = "http://127.0.0.1:8000"
-
+BASE = os.environ.get(
+    "ZOMATO_API_BASE_URL",
+    "http://127.0.0.1:8000"
+)
 ORDER = {
     "order_ts": "2026-02-18T14:54:00",
     "items": 1,
@@ -239,3 +242,4 @@ if passed != len(results):
     raise SystemExit("DOCKER VERIFICATION FAILED")
 
 print("DOCKER API VERIFICATION SUCCESSFUL")
+import os

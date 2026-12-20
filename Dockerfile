@@ -20,6 +20,8 @@ COPY src/ src/
 COPY models/ models/
 COPY data/ data/
 COPY reports/ reports/
+COPY guardrails/ guardrails/
+COPY prompts/ prompts/
 
 EXPOSE 8000
 

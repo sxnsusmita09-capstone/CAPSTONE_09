@@ -1,7 +1,7 @@
 {
-  "timestamp_utc": "2026-12-19T21:49:58.603387+00:00",
+  "timestamp_utc": "2026-12-20T13:39:41.492445+00:00",
   "deployment": "Docker",
-  "base_url": "http://127.0.0.1:8000",
+  "base_url": "http://127.0.0.1:8001",
   "total_tests": 39,
   "passed": 39,
   "failed": 0,
@@ -817,67 +817,57 @@
       "actual_status": 200,
       "passed": true,
       "response": {
-        "total_requests": 55,
+        "total_requests": 74,
         "endpoints": {
           "GET /health": {
-            "requests": 18,
-            "p50_latency_ms": 1.165,
-            "p95_latency_ms": 19.922,
-            "p99_latency_ms": 54.849,
+            "requests": 36,
+            "p50_latency_ms": 7.041,
+            "p95_latency_ms": 84.983,
+            "p99_latency_ms": 123.593,
             "errors": 0,
             "error_rate": 0.0,
-            "average_latency_ms": 5.445,
-            "max_latency_ms": 63.581
+            "average_latency_ms": 19.258,
+            "max_latency_ms": 139.364
           },
-          "GET unmatched": {
-            "requests": 1,
-            "p50_latency_ms": 94.567,
-            "p95_latency_ms": 94.567,
-            "p99_latency_ms": 94.567,
-            "errors": 0,
-            "error_rate": 0.0,
-            "average_latency_ms": 94.567,
-            "max_latency_ms": 94.567
+          "POST /support": {
+            "requests": 10,
+            "p50_latency_ms": 21.656,
+            "p95_latency_ms": 29706.621,
+            "p99_latency_ms": 46590.954,
+            "errors": 2,
+            "error_rate": 0.2,
+            "average_latency_ms": 5628.991,
+            "max_latency_ms": 50812.038
           },
           "POST /predict/eta": {
             "requests": 13,
-            "p50_latency_ms": 1.456,
-            "p95_latency_ms": 397.367,
-            "p99_latency_ms": 839.346,
+            "p50_latency_ms": 14.71,
+            "p95_latency_ms": 4395.079,
+            "p99_latency_ms": 9552.393,
             "errors": 11,
             "error_rate": 0.8462,
-            "average_latency_ms": 76.862,
-            "max_latency_ms": 949.841
+            "average_latency_ms": 854.665,
+            "max_latency_ms": 10841.722
           },
           "POST /predict/cancellation": {
             "requests": 12,
-            "p50_latency_ms": 1.832,
-            "p95_latency_ms": 599.561,
-            "p99_latency_ms": 1181.773,
+            "p50_latency_ms": 2.983,
+            "p95_latency_ms": 10024.287,
+            "p99_latency_ms": 19805.859,
             "errors": 11,
             "error_rate": 0.9167,
-            "average_latency_ms": 112.43,
-            "max_latency_ms": 1327.326
+            "average_latency_ms": 1859.72,
+            "max_latency_ms": 22251.252
           },
           "POST /recommend": {
             "requests": 3,
-            "p50_latency_ms": 6.919,
-            "p95_latency_ms": 378.993,
-            "p99_latency_ms": 412.066,
+            "p50_latency_ms": 27.151,
+            "p95_latency_ms": 1668.262,
+            "p99_latency_ms": 1814.139,
             "errors": 2,
             "error_rate": 0.6667,
-            "average_latency_ms": 142.839,
-            "max_latency_ms": 420.334
-          },
-          "POST /support": {
-            "requests": 8,
-            "p50_latency_ms": 2.135,
-            "p95_latency_ms": 40819.01,
-            "p99_latency_ms": 58377.827,
-            "errors": 2,
-            "error_rate": 0.25,
-            "average_latency_ms": 7857.233,
-            "max_latency_ms": 62767.531
+            "average_latency_ms": 627.035,
+            "max_latency_ms": 1850.608
           }
         }
       },
