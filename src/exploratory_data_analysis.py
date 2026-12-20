@@ -9,7 +9,7 @@ import seaborn as sns
 # Define project paths
 ROOT = Path(__file__).resolve().parents[1]
 
-DATA_PATH = ROOT / "data" / "processed" / "orders_features.csv"
+DATA_PATH = ROOT / "data" / "processed" / "orders_train.csv"
 REPORTS_DIR = ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 
@@ -27,6 +27,39 @@ df = pd.read_csv(DATA_PATH)
 df["order_ts"] = pd.to_datetime(
     df["order_ts"], errors="raise"
 )
+# Verify training-only EDA
+assert len(df) == 9600
+assert df["order_id"].is_unique
+
+# Generate features for training-only analysis
+df["order_hour"] = df["order_ts"].dt.hour
+df["order_day"] = df["order_ts"].dt.day
+df["day_of_week"] = df["order_ts"].dt.day_of_week
+df["order_month"] = df["order_ts"].dt.month
+
+df["is_weekend"] = (
+    df["day_of_week"].isin([5, 6])
+).astype(int)
+
+df["is_peak_hour"] = (
+    df["order_hour"].isin([12, 13, 14, 19, 20, 21, 22])
+).astype(int)
+
+df["is_late_night"] = (
+    (df["order_hour"] >= 23) |
+    (df["order_hour"] <= 4)
+).astype(int)
+
+df["value_per_item"] = (
+    df["order_value_inr"] /
+    df["items"].where(df["items"] > 0)
+)
+
+df["is_long_distance"] = (
+    df["distance_km"] > 5
+).where(df["distance_km"].notna()).astype("Int64")
+
+print("TRAINING-ONLY EDA VERIFIED:", len(df), "orders")
 
 # Display basic dataset information
 print("=" * 60)

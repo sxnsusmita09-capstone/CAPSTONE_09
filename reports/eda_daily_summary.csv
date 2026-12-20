@@ -1,8 +1,8 @@
 analysis_day,total_orders,average_delivery_time,cancelled_orders,cancellation_rate
-Monday,1619,53.86,102,6.3
-Tuesday,1739,54.8,127,7.3
-Wednesday,1704,53.62,102,5.99
-Thursday,1821,53.84,119,6.53
-Friday,1707,53.8,105,6.15
-Saturday,1735,53.27,115,6.63
-Sunday,1675,53.88,114,6.81
+Monday,1280,53.75,84,6.56
+Tuesday,1408,54.75,105,7.46
+Wednesday,1343,53.64,79,5.88
+Thursday,1463,53.85,93,6.36
+Friday,1331,53.25,86,6.46
+Saturday,1402,53.17,89,6.35
+Sunday,1373,53.81,91,6.63
