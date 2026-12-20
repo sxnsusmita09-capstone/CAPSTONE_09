@@ -460,7 +460,7 @@ Local results are not production performance guarantees.
 ## Limitations
 
 - All datasets are synthetic.
-- Docker runtime verification completed successfully with 39 passing API tests.
+- Docker runtime health verification completed successfully. All 29 API tests passed in a fresh repository clone.
 - Local benchmark results may not generalize to production.
 - Geographic fairness disparities require further investigation.
 - Human oversight is required for consequential decisions.
