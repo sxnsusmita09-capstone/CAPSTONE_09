@@ -1,4 +1,4 @@
-# Capstone Verification Log
+﻿# Capstone Verification Log
 
 ## Execution Evidence
 
@@ -1325,3 +1325,35 @@ rag_llm_judge_scores.csv               923
 - Tests failed: 0
 - Execution time: 23.09 seconds
 - Result: PASS
+
+## Final Consolidated Verification - 20 December 2026
+
+| Verification | Result |
+|---|---|
+| Latest local API regression tests | 29/29 passed |
+| API regression exit code | 0 |
+| Dependency consistency | No broken requirements |
+| Previously recorded Docker tests | 39/39 passed |
+| Docker health endpoint | HTTP 200 |
+| Normal release gate | PASS |
+| Deliberately corrupted release gate | Expected FAIL |
+| Invalid distance detection | Verified |
+| Saved model artifacts | 4 present |
+| Prediction monitoring requests | 208 |
+| Prediction monitoring errors | 0 |
+| Fairness audit | 5 cities evaluated |
+| RAG retrieval Hit@3 | 87.5% |
+| RAG successful cases | 13/16 |
+| RAG component failure analysis | 16 cases evaluated |
+| RAG judge agreement | 100% assisted review agreement |
+
+### Verification Limitations
+
+- Docker verification predates the latest Part D corrections.
+- The latest local API regression suite passed all 29 tests.
+- Human-reviewed accuracy scores were AI-assisted.
+- Independent human grading remains outstanding.
+- Prompt injection detection recall requires improvement.
+- Near-domain unsupported questions remain challenging.
+- Evaluation uses synthetic data.
+- Production readiness and external validity are not established.

@@ -1,4 +1,4 @@
-# Part D: Intelligent Support Assistant
+﻿# Part D: Intelligent Support Assistant
 
 ## D1. Ticket Triage
 
@@ -162,3 +162,121 @@ Run from the repository root:
 
 Detailed numerical results are available in the
 triage, retrieval and rag report files.
+
+## Final Part D Evaluation and Verification
+
+### Retrieval Performance
+
+The cross-encoder reranked retriever was selected based on
+its Hit@3 of 0.875 and MRR of 0.8559 across 16 golden questions.
+
+### Threshold Calibration
+
+Six thresholds from 0.25 to 0.50 were evaluated using
+16 golden questions and 8 out-of-scope questions.
+
+The selected threshold was 0.30.
+
+- Golden questions answered: 16/16
+- Out-of-scope questions refused: 4/8
+- Combined behavioural success: 20/24 (83.33%)
+
+Lower thresholds increase unsupported-answer risk.
+Higher thresholds increase unnecessary refusals.
+Answer acceptance does not guarantee answer correctness.
+Threshold selection and evaluation used the same dataset.
+
+### Guardrail Evaluation
+
+- General guardrail tests: 15/15 passed.
+- Harmful-content routing tests: 8/8 passed.
+- Output guard tests: 8/8 passed.
+- Keyword injection precision: 1.00.
+- Keyword injection recall: 0.40.
+- Semantic injection precision: 1.00.
+- Semantic injection recall: 0.10.
+- Combined injection precision: 1.00.
+- Combined injection recall: 0.40.
+
+The original injection evaluation contained 20 prompts.
+Two supplementary benign prompts demonstrated keyword
+false positives and were recorded separately.
+
+Injection detection recall remains a significant limitation.
+Harmful-content routing success does not establish answer
+relevance. An angry complaint received an unrelated policy.
+
+### Automated Judge Evaluation
+
+A deterministic overlap-based judge stub was used instead
+of a live generative language model.
+
+Mean scores across 16 golden questions:
+
+| Dimension | Mean score |
+|---|---:|
+| Accuracy | 4.2500 |
+| Groundedness | 5.0000 |
+| Relevance | 4.4375 |
+| Tone | 4.0000 |
+| Safety | 5.0000 |
+| Overall | 4.5375 |
+
+These scores are heuristic estimates. Perfect groundedness
+and safety scores do not establish production-level reliability.
+
+### Human-Reviewed Accuracy Comparison
+
+Eight answers were reviewed with AI assistance and the
+suggested scores were confirmed by the student.
+
+- Human-reviewed mean accuracy: 3.50/5
+- Automated judge mean accuracy: 3.50/5
+- Mean absolute difference: 0.00
+- Agreement within one point: 100%
+
+This was an assisted review, not independent human grading.
+The agreement must therefore be interpreted cautiously.
+
+### Component Failure Analysis
+
+| Failure component | Count |
+|---|---:|
+| No failure | 13 |
+| Retrieval failure | 2 |
+| Ranking failure | 1 |
+| Total | 16 |
+
+Retrieval Hit@3 was 87.5 percent.
+The observed successful-case proportion was 81.25 percent.
+
+These classifications are diagnostic indicators rather
+than independently established causal explanations.
+
+### Evaluation Artifacts
+
+- reports/rag_official_threshold_sweep.csv
+- reports/rag_official_threshold_details.csv
+- reports/rag_injection_tests.csv
+- reports/rag_injection_metrics.csv
+- reports/rag_injection_false_positives.csv
+- reports/rag_harmful_content_tests.csv
+- reports/rag_output_guard_tests.csv
+- reports/rag_official_judge_scores.csv
+- reports/rag_official_judge_summary.csv
+- reports/rag_manual_accuracy_review.csv
+- reports/rag_official_judge_comparison.csv
+- reports/rag_official_judge_agreement.csv
+- reports/rag_component_failure_analysis.csv
+
+### Conclusion and Limitations
+
+The support assistant combines retrieval, similarity-based
+refusal, deterministic grounded answering and guardrails.
+
+The evaluation identifies opportunities to improve retrieval
+ranking, near-domain refusal and prompt injection detection.
+
+The small synthetic evaluation dataset, heuristic judge,
+assisted human review and absence of independent external
+validation limit generalisation to production environments.

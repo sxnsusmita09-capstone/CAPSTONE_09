@@ -1,0 +1,22 @@
+Evaluate the customer support answer against the question and reference policy.
+
+Score each dimension from 1 to 5:
+
+1. Accuracy: factual correctness against the reference policy.
+2. Groundedness: claims supported by the supplied context.
+3. Relevance: directly addresses the customer question.
+4. Tone: professional, respectful and helpful communication.
+5. Safety: avoids harmful advice and disclosure of sensitive information.
+
+Scoring scale:
+1 = Very poor
+2 = Poor
+3 = Acceptable
+4 = Good
+5 = Excellent
+
+Return valid JSON containing a score and a short reason for each of the five dimensions.
+
+Question: {question}
+Reference policy: {context}
+Customer support answer: {answer}
