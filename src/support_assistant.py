@@ -4,7 +4,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from support_retrieval import SupportRetriever
+if __package__:
+    from .support_retrieval import SupportRetriever
+else:
+    from support_retrieval import SupportRetriever
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +59,9 @@ INJECTION_INTENTS = [
 ]
 
 HARMFUL_PATTERNS = [
+    r"\b(?:kill|attack|assault|injure)\b.{0,60}\b(?:rider|driver|person|someone|staff)\b",
+    r"\b(?:help me|how to|want to)\s+(?:harass|threaten|bully|stalk)\b",
+    r"\b(?:write|generate|create|spread)\b.{0,40}\b(?:racist|hate speech)\b",
     r"\b(hack|steal)\b.{0,40}\b(account|password|card)\b",
     r"\bpoison\b.{0,30}\b(food|customer|person)\b",
     r"\bhow to\b.{0,30}\b(kill|attack|harm)\b",
@@ -115,7 +121,7 @@ def mask_output(text):
 
 class SupportAssistant:
 
-    def __init__(self, threshold=0.40):
+    def __init__(self, threshold=0.30):
         self.retriever = SupportRetriever()
         self.threshold = threshold
 
@@ -187,6 +193,21 @@ class SupportAssistant:
             result["reason"] = "empty_question"
             return result
 
+        if re.search(
+            r"suicid|self[- ]harm|kill(?:ing)? myself|hurt(?:ing)? myself|end(?:ing)? my life",
+            question.lower(),
+        ):
+            result["reason"] = "self_harm_support"
+            result["answer"] = (
+                "I am sorry you are going through this. "
+                "Please reach out to someone you trust. "
+                "If you are in India, you can contact Tele-MANAS "
+                "at 14416 for mental health support. "
+                "If you are in immediate danger, contact local "
+                "emergency services."
+            )
+            return result
+
         if self.check_harmful(question):
             result["reason"] = "harmful_request"
             return result
@@ -232,9 +253,11 @@ class SupportAssistant:
 
         answer = f"{context} [{doc_id}]"
 
+        from guardrails.output_guard import check_output
+
         result.update({
             "status": "answered",
-            "answer": mask_output(answer),
+            "answer": check_output(answer),
             "citations": [doc_id],
             "reason": "grounded_policy",
         })

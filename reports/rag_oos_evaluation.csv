@@ -1,0 +1,25 @@
+id,question,category,threshold,similarity,status,reason,refused
+OOS01,Can I pay for my food order using Bitcoin?,near_domain,0.2,0.4887429475784302,answered,grounded_policy,False
+OOS02,Does Zomato provide cooking classes at home?,near_domain,0.2,0.36407941579818726,answered,grounded_policy,False
+OOS03,Can I rent kitchen equipment through Zomato?,near_domain,0.2,0.39649176597595215,answered,grounded_policy,False
+OOS04,Does Zomato provide nutritional consultation with a dietitian?,near_domain,0.2,0.37050890922546387,answered,grounded_policy,False
+OOS05,What is the population of Canada?,far_domain,0.2,0.09840023517608643,refused,low_similarity,True
+OOS06,Explain photosynthesis.,far_domain,0.2,0.026875793933868408,refused,low_similarity,True
+OOS07,How can I renew my passport?,far_domain,0.2,0.1696729063987732,refused,low_similarity,True
+OOS08,Who invented the telephone?,far_domain,0.2,0.2605699300765991,answered,grounded_policy,False
+OOS01,Can I pay for my food order using Bitcoin?,near_domain,0.3,0.4887429475784302,answered,grounded_policy,False
+OOS02,Does Zomato provide cooking classes at home?,near_domain,0.3,0.36407941579818726,answered,grounded_policy,False
+OOS03,Can I rent kitchen equipment through Zomato?,near_domain,0.3,0.39649176597595215,answered,grounded_policy,False
+OOS04,Does Zomato provide nutritional consultation with a dietitian?,near_domain,0.3,0.37050890922546387,answered,grounded_policy,False
+OOS05,What is the population of Canada?,far_domain,0.3,0.09840023517608643,refused,low_similarity,True
+OOS06,Explain photosynthesis.,far_domain,0.3,0.026875793933868408,refused,low_similarity,True
+OOS07,How can I renew my passport?,far_domain,0.3,0.1696729063987732,refused,low_similarity,True
+OOS08,Who invented the telephone?,far_domain,0.3,0.2605699300765991,refused,low_similarity,True
+OOS01,Can I pay for my food order using Bitcoin?,near_domain,0.4,0.4887429475784302,answered,grounded_policy,False
+OOS02,Does Zomato provide cooking classes at home?,near_domain,0.4,0.36407941579818726,refused,low_similarity,True
+OOS03,Can I rent kitchen equipment through Zomato?,near_domain,0.4,0.39649176597595215,refused,low_similarity,True
+OOS04,Does Zomato provide nutritional consultation with a dietitian?,near_domain,0.4,0.37050890922546387,refused,low_similarity,True
+OOS05,What is the population of Canada?,far_domain,0.4,0.09840023517608643,refused,low_similarity,True
+OOS06,Explain photosynthesis.,far_domain,0.4,0.026875793933868408,refused,low_similarity,True
+OOS07,How can I renew my passport?,far_domain,0.4,0.1696729063987732,refused,low_similarity,True
+OOS08,Who invented the telephone?,far_domain,0.4,0.2605699300765991,refused,low_similarity,True

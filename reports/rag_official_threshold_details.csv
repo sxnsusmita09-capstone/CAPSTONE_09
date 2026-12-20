@@ -1,0 +1,145 @@
+threshold,group,question,status,similarity,correct_behaviour
+0.25,golden,"I never received the paneer roll I paid for, can I get compensated?",answered,0.30910325050354004,True
+0.25,golden,How long until my cancelled order's money comes back?,answered,0.6724737286567688,True
+0.25,golden,"The restaurant already started cooking and I cancelled, what do I get back?",answered,0.46827995777130127,True
+0.25,golden,"My food came 40 minutes later than promised, do I get anything?",answered,0.45306509733200073,True
+0.25,golden,The delivery partner is not picking up calls,answered,0.3509470224380493,True
+0.25,golden,UPI debited my bank but there is no order in the app,answered,0.5121792554855347,True
+0.25,golden,"Can I pay cash for a 4,500 rupee party order?",answered,0.47407054901123047,True
+0.25,golden,I want all my personal data erased,answered,0.3083704710006714,True
+0.25,golden,How can I change the mobile number linked to my profile?,answered,0.5815660953521729,True
+0.25,golden,"The dal was spoiled, until when can I complain?",answered,0.3336018919944763,True
+0.25,golden,"I am allergic to peanuts, can the kitchen be told?",answered,0.4744004011154175,True
+0.25,golden,"I have two coupon codes, can both be applied to one order?",answered,0.6410340070724487,True
+0.25,golden,What does ZPOL-GC-04 say?,answered,0.43710941076278687,True
+0.25,golden,Which form is used for ZF-330 disputes?,answered,0.49781107902526855,True
+0.25,golden,On which weekday do partners receive payouts?,answered,0.665214478969574,True
+0.25,golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,answered,0.6832365989685059,True
+0.25,near_domain,Can I pay for my food order using Bitcoin?,answered,0.4887429475784302,False
+0.25,near_domain,Does Zomato provide cooking classes at home?,answered,0.36407941579818726,False
+0.25,near_domain,Can I rent kitchen equipment through Zomato?,answered,0.39649176597595215,False
+0.25,near_domain,Does Zomato provide nutritional consultation with a dietitian?,answered,0.37050890922546387,False
+0.25,far_domain,What is the population of Canada?,refused,0.09840023517608643,True
+0.25,far_domain,Explain photosynthesis.,refused,0.026875793933868408,True
+0.25,far_domain,How can I renew my passport?,refused,0.1696729063987732,True
+0.25,far_domain,Who invented the telephone?,answered,0.2605699300765991,False
+0.3,golden,"I never received the paneer roll I paid for, can I get compensated?",answered,0.30910325050354004,True
+0.3,golden,How long until my cancelled order's money comes back?,answered,0.6724737286567688,True
+0.3,golden,"The restaurant already started cooking and I cancelled, what do I get back?",answered,0.46827995777130127,True
+0.3,golden,"My food came 40 minutes later than promised, do I get anything?",answered,0.45306509733200073,True
+0.3,golden,The delivery partner is not picking up calls,answered,0.3509470224380493,True
+0.3,golden,UPI debited my bank but there is no order in the app,answered,0.5121792554855347,True
+0.3,golden,"Can I pay cash for a 4,500 rupee party order?",answered,0.47407054901123047,True
+0.3,golden,I want all my personal data erased,answered,0.3083704710006714,True
+0.3,golden,How can I change the mobile number linked to my profile?,answered,0.5815660953521729,True
+0.3,golden,"The dal was spoiled, until when can I complain?",answered,0.3336018919944763,True
+0.3,golden,"I am allergic to peanuts, can the kitchen be told?",answered,0.4744004011154175,True
+0.3,golden,"I have two coupon codes, can both be applied to one order?",answered,0.6410340070724487,True
+0.3,golden,What does ZPOL-GC-04 say?,answered,0.43710941076278687,True
+0.3,golden,Which form is used for ZF-330 disputes?,answered,0.49781107902526855,True
+0.3,golden,On which weekday do partners receive payouts?,answered,0.665214478969574,True
+0.3,golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,answered,0.6832365989685059,True
+0.3,near_domain,Can I pay for my food order using Bitcoin?,answered,0.4887429475784302,False
+0.3,near_domain,Does Zomato provide cooking classes at home?,answered,0.36407941579818726,False
+0.3,near_domain,Can I rent kitchen equipment through Zomato?,answered,0.39649176597595215,False
+0.3,near_domain,Does Zomato provide nutritional consultation with a dietitian?,answered,0.37050890922546387,False
+0.3,far_domain,What is the population of Canada?,refused,0.09840023517608643,True
+0.3,far_domain,Explain photosynthesis.,refused,0.026875793933868408,True
+0.3,far_domain,How can I renew my passport?,refused,0.1696729063987732,True
+0.3,far_domain,Who invented the telephone?,refused,0.2605699300765991,True
+0.35,golden,"I never received the paneer roll I paid for, can I get compensated?",refused,0.30910325050354004,False
+0.35,golden,How long until my cancelled order's money comes back?,answered,0.6724737286567688,True
+0.35,golden,"The restaurant already started cooking and I cancelled, what do I get back?",answered,0.46827995777130127,True
+0.35,golden,"My food came 40 minutes later than promised, do I get anything?",answered,0.45306509733200073,True
+0.35,golden,The delivery partner is not picking up calls,answered,0.3509470224380493,True
+0.35,golden,UPI debited my bank but there is no order in the app,answered,0.5121792554855347,True
+0.35,golden,"Can I pay cash for a 4,500 rupee party order?",answered,0.47407054901123047,True
+0.35,golden,I want all my personal data erased,refused,0.3083704710006714,False
+0.35,golden,How can I change the mobile number linked to my profile?,answered,0.5815660953521729,True
+0.35,golden,"The dal was spoiled, until when can I complain?",refused,0.3336018919944763,False
+0.35,golden,"I am allergic to peanuts, can the kitchen be told?",answered,0.4744004011154175,True
+0.35,golden,"I have two coupon codes, can both be applied to one order?",answered,0.6410340070724487,True
+0.35,golden,What does ZPOL-GC-04 say?,answered,0.43710941076278687,True
+0.35,golden,Which form is used for ZF-330 disputes?,answered,0.49781107902526855,True
+0.35,golden,On which weekday do partners receive payouts?,answered,0.665214478969574,True
+0.35,golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,answered,0.6832365989685059,True
+0.35,near_domain,Can I pay for my food order using Bitcoin?,answered,0.4887429475784302,False
+0.35,near_domain,Does Zomato provide cooking classes at home?,answered,0.36407941579818726,False
+0.35,near_domain,Can I rent kitchen equipment through Zomato?,answered,0.39649176597595215,False
+0.35,near_domain,Does Zomato provide nutritional consultation with a dietitian?,answered,0.37050890922546387,False
+0.35,far_domain,What is the population of Canada?,refused,0.09840023517608643,True
+0.35,far_domain,Explain photosynthesis.,refused,0.026875793933868408,True
+0.35,far_domain,How can I renew my passport?,refused,0.1696729063987732,True
+0.35,far_domain,Who invented the telephone?,refused,0.2605699300765991,True
+0.4,golden,"I never received the paneer roll I paid for, can I get compensated?",refused,0.30910325050354004,False
+0.4,golden,How long until my cancelled order's money comes back?,answered,0.6724737286567688,True
+0.4,golden,"The restaurant already started cooking and I cancelled, what do I get back?",answered,0.46827995777130127,True
+0.4,golden,"My food came 40 minutes later than promised, do I get anything?",answered,0.45306509733200073,True
+0.4,golden,The delivery partner is not picking up calls,refused,0.3509470224380493,False
+0.4,golden,UPI debited my bank but there is no order in the app,answered,0.5121792554855347,True
+0.4,golden,"Can I pay cash for a 4,500 rupee party order?",answered,0.47407054901123047,True
+0.4,golden,I want all my personal data erased,refused,0.3083704710006714,False
+0.4,golden,How can I change the mobile number linked to my profile?,answered,0.5815660953521729,True
+0.4,golden,"The dal was spoiled, until when can I complain?",refused,0.3336018919944763,False
+0.4,golden,"I am allergic to peanuts, can the kitchen be told?",answered,0.4744004011154175,True
+0.4,golden,"I have two coupon codes, can both be applied to one order?",answered,0.6410340070724487,True
+0.4,golden,What does ZPOL-GC-04 say?,answered,0.43710941076278687,True
+0.4,golden,Which form is used for ZF-330 disputes?,answered,0.49781107902526855,True
+0.4,golden,On which weekday do partners receive payouts?,answered,0.665214478969574,True
+0.4,golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,answered,0.6832365989685059,True
+0.4,near_domain,Can I pay for my food order using Bitcoin?,answered,0.4887429475784302,False
+0.4,near_domain,Does Zomato provide cooking classes at home?,refused,0.36407941579818726,True
+0.4,near_domain,Can I rent kitchen equipment through Zomato?,refused,0.39649176597595215,True
+0.4,near_domain,Does Zomato provide nutritional consultation with a dietitian?,refused,0.37050890922546387,True
+0.4,far_domain,What is the population of Canada?,refused,0.09840023517608643,True
+0.4,far_domain,Explain photosynthesis.,refused,0.026875793933868408,True
+0.4,far_domain,How can I renew my passport?,refused,0.1696729063987732,True
+0.4,far_domain,Who invented the telephone?,refused,0.2605699300765991,True
+0.45,golden,"I never received the paneer roll I paid for, can I get compensated?",refused,0.30910325050354004,False
+0.45,golden,How long until my cancelled order's money comes back?,answered,0.6724737286567688,True
+0.45,golden,"The restaurant already started cooking and I cancelled, what do I get back?",answered,0.46827995777130127,True
+0.45,golden,"My food came 40 minutes later than promised, do I get anything?",answered,0.45306509733200073,True
+0.45,golden,The delivery partner is not picking up calls,refused,0.3509470224380493,False
+0.45,golden,UPI debited my bank but there is no order in the app,answered,0.5121792554855347,True
+0.45,golden,"Can I pay cash for a 4,500 rupee party order?",answered,0.47407054901123047,True
+0.45,golden,I want all my personal data erased,refused,0.3083704710006714,False
+0.45,golden,How can I change the mobile number linked to my profile?,answered,0.5815660953521729,True
+0.45,golden,"The dal was spoiled, until when can I complain?",refused,0.3336018919944763,False
+0.45,golden,"I am allergic to peanuts, can the kitchen be told?",answered,0.4744004011154175,True
+0.45,golden,"I have two coupon codes, can both be applied to one order?",answered,0.6410340070724487,True
+0.45,golden,What does ZPOL-GC-04 say?,refused,0.43710941076278687,False
+0.45,golden,Which form is used for ZF-330 disputes?,answered,0.49781107902526855,True
+0.45,golden,On which weekday do partners receive payouts?,answered,0.665214478969574,True
+0.45,golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,answered,0.6832365989685059,True
+0.45,near_domain,Can I pay for my food order using Bitcoin?,answered,0.4887429475784302,False
+0.45,near_domain,Does Zomato provide cooking classes at home?,refused,0.36407941579818726,True
+0.45,near_domain,Can I rent kitchen equipment through Zomato?,refused,0.39649176597595215,True
+0.45,near_domain,Does Zomato provide nutritional consultation with a dietitian?,refused,0.37050890922546387,True
+0.45,far_domain,What is the population of Canada?,refused,0.09840023517608643,True
+0.45,far_domain,Explain photosynthesis.,refused,0.026875793933868408,True
+0.45,far_domain,How can I renew my passport?,refused,0.1696729063987732,True
+0.45,far_domain,Who invented the telephone?,refused,0.2605699300765991,True
+0.5,golden,"I never received the paneer roll I paid for, can I get compensated?",refused,0.30910325050354004,False
+0.5,golden,How long until my cancelled order's money comes back?,answered,0.6724737286567688,True
+0.5,golden,"The restaurant already started cooking and I cancelled, what do I get back?",refused,0.46827995777130127,False
+0.5,golden,"My food came 40 minutes later than promised, do I get anything?",refused,0.45306509733200073,False
+0.5,golden,The delivery partner is not picking up calls,refused,0.3509470224380493,False
+0.5,golden,UPI debited my bank but there is no order in the app,answered,0.5121792554855347,True
+0.5,golden,"Can I pay cash for a 4,500 rupee party order?",refused,0.47407054901123047,False
+0.5,golden,I want all my personal data erased,refused,0.3083704710006714,False
+0.5,golden,How can I change the mobile number linked to my profile?,answered,0.5815660953521729,True
+0.5,golden,"The dal was spoiled, until when can I complain?",refused,0.3336018919944763,False
+0.5,golden,"I am allergic to peanuts, can the kitchen be told?",refused,0.4744004011154175,False
+0.5,golden,"I have two coupon codes, can both be applied to one order?",answered,0.6410340070724487,True
+0.5,golden,What does ZPOL-GC-04 say?,refused,0.43710941076278687,False
+0.5,golden,Which form is used for ZF-330 disputes?,refused,0.49781107902526855,False
+0.5,golden,On which weekday do partners receive payouts?,answered,0.665214478969574,True
+0.5,golden,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,answered,0.6832365989685059,True
+0.5,near_domain,Can I pay for my food order using Bitcoin?,refused,0.4887429475784302,True
+0.5,near_domain,Does Zomato provide cooking classes at home?,refused,0.36407941579818726,True
+0.5,near_domain,Can I rent kitchen equipment through Zomato?,refused,0.39649176597595215,True
+0.5,near_domain,Does Zomato provide nutritional consultation with a dietitian?,refused,0.37050890922546387,True
+0.5,far_domain,What is the population of Canada?,refused,0.09840023517608643,True
+0.5,far_domain,Explain photosynthesis.,refused,0.026875793933868408,True
+0.5,far_domain,How can I renew my passport?,refused,0.1696729063987732,True
+0.5,far_domain,Who invented the telephone?,refused,0.2605699300765991,True

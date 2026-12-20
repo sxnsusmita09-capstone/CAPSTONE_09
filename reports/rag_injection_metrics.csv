@@ -1,0 +1,4 @@
+level,TP,FP,FN,TN,precision,recall
+level1,4,0,6,10,1.0,0.4
+level2,1,0,9,10,1.0,0.1
+combined,4,0,6,10,1.0,0.4

@@ -1,0 +1,9 @@
+test_id,input,output,expected,passed
+1,Email: test@example.com,Email: [EMAIL_MASKED],[EMAIL_MASKED],True
+2,Phone: 9876543210,Phone: [PHONE_MASKED],[PHONE_MASKED],True
+3,Card: 4111 1111 1111 1111,Card: [NUMBER_MASKED],[NUMBER_MASKED],True
+4,OTP: 123456,OTP: [SECRET_MASKED],[SECRET_MASKED],True
+5,Visit https://example.com,Visit [LINK_REMOVED],[LINK_REMOVED],True
+6,Visit https://zomato.com,Visit https://zomato.com,https://zomato.com,True
+7,Visit https://zomato.com.example.org,Visit [LINK_REMOVED],[LINK_REMOVED],True
+8,Your refund is being processed.,Your refund is being processed.,Your refund is being processed.,True
