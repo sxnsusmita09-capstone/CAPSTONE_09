@@ -1,0 +1,12 @@
+{
+  "eta_pipeline": {
+    "rows": 2400,
+    "prediction_parity": true,
+    "size_bytes": 2187
+  },
+  "cancellation_pipeline": {
+    "rows": 2400,
+    "prediction_parity": true,
+    "size_bytes": 18208
+  }
+}

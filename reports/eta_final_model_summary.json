@@ -7,7 +7,7 @@
     "selected_test_mae": 3.5825139713502887,
     "mae_improvement_percentage": 69.58770927361547,
     "meets_30_percent_mae_target": true,
-    "model_size_bytes": 2059,
+    "model_size_bytes": 2187,
     "logged_configurations": 29,
     "serialization_verified": true
 }

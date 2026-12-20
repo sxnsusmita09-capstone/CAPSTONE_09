@@ -42,6 +42,7 @@ from xgboost import XGBClassifier
 
 from src.features import (
     build_features,
+    package_prediction_pipeline,
     NUMERIC_FEATURES,
     CATEGORICAL_FEATURES,
 )
@@ -694,13 +695,13 @@ def main():
     # Save the trained model and verify serialization.
     model_path = MODEL_DIR / "cancellation_pipeline.joblib"
 
-    joblib.dump(best_model, model_path, compress=3)
+    joblib.dump(package_prediction_pipeline(best_model), model_path, compress=3)
 
     reloaded = joblib.load(model_path)
 
     np.testing.assert_allclose(
         test_probability,
-        reloaded.predict_proba(X_test)[:, 1],
+        reloaded.predict_proba(test)[:, 1],
         rtol=1e-10,
         atol=1e-12,
     )

@@ -1,4 +1,4 @@
-﻿"""Automated data, model and output release gates."""
+"""Automated data, model and output release gates."""
 
 import json
 import sys
@@ -11,6 +11,7 @@ from sklearn.metrics import mean_absolute_error, average_precision_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
 from features import build_features
 
@@ -49,13 +50,13 @@ def run_gates(data):
     )
 
     gates["model_feature_schema"] = bool(
-        list(X.columns) == list(eta.feature_names_in_)
+        list(X.columns) == list(eta.named_steps["preprocessor"].feature_names_in_)
         and list(X.columns) ==
-        list(cancellation.feature_names_in_)
+        list(cancellation.named_steps["preprocessor"].feature_names_in_)
     )
 
-    eta_pred = eta.predict(X)
-    risk = cancellation.predict_proba(X)[:, 1]
+    eta_pred = eta.predict(data)
+    risk = cancellation.predict_proba(data)[:, 1]
 
     valid_eta = (
         data.delivery_time_min.notna()

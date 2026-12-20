@@ -1,4 +1,4 @@
-﻿# Model Cards
+# Model Cards
 
 ## 1. ETA Prediction Model
 
@@ -7,7 +7,7 @@
 - Artifact: models/eta_pipeline.joblib.
 - Purpose: Estimate food delivery time in minutes.
 - Training data: Synthetic food delivery records.
-- Input: 14 prediction-time features.
+- Input: 10 raw order fields; the pipeline derives 14 prediction-time features internally.
 
 ### Performance
 - Baseline test MAE: 11.7798 minutes.
@@ -30,7 +30,7 @@ Delivery time estimation and operational planning.
 - Artifact: models/cancellation_pipeline.joblib.
 - Training records: 9600.
 - Testing records: 2400.
-- Input: 14 prediction-time features.
+- Input: 10 raw order fields; the pipeline derives 14 prediction-time features internally.
 
 ### Performance
 - ROC AUC: 0.7904.

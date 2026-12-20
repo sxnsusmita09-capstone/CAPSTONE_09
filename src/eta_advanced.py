@@ -27,6 +27,8 @@ from src.eta_regression import (
 )
 
 
+from src.features import package_prediction_pipeline
+
 def make_pipeline(model):
     return Pipeline([
         ("preprocessor", build_preprocessor()),
@@ -212,7 +214,7 @@ def main():
 
     for name in eligible:
         joblib.dump(
-            fitted_models[name],
+            package_prediction_pipeline(fitted_models[name]),
             model_path,
             compress=3,
         )
@@ -288,7 +290,7 @@ def main():
 
     np.testing.assert_allclose(
         predictions,
-        reloaded_model.predict(X_test),
+        reloaded_model.predict(pd.read_csv(DATA_DIR / "orders_test.csv")),
         rtol=1e-6,
         atol=1e-6,
     )

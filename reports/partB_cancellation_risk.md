@@ -1,4 +1,4 @@
-﻿# Part B Stage 2: Cancellation Risk Classification
+# Part B Stage 2: Cancellation Risk Classification
 
 ## 1. Objective
 
@@ -233,7 +233,7 @@ Saved artifact:
 
 models/cancellation_pipeline.joblib
 
-Model size: 18,035 bytes.
+Model size: 18,208 bytes.
 
 Reloaded prediction consistency: PASS.
 

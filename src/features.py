@@ -119,3 +119,16 @@ def build_features(df):
 
     return features
 
+
+
+def package_prediction_pipeline(trained_pipeline):
+    """Include stateless feature engineering in the fitted model artifact."""
+    from sklearn.preprocessing import FunctionTransformer
+
+    if trained_pipeline.steps[0][0] == "feature_engineering":
+        return trained_pipeline
+
+    return type(trained_pipeline)([
+        ("feature_engineering", FunctionTransformer(build_features, validate=False)),
+        *trained_pipeline.steps,
+    ])

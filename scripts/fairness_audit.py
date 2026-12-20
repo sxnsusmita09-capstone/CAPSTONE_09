@@ -1,4 +1,4 @@
-﻿"""Responsible AI: city-level model performance audit."""
+"""Responsible AI: city-level model performance audit."""
 
 import json
 import sys
@@ -17,8 +17,8 @@ from sklearn.metrics import (
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from features import build_features
 
 REPORTS = ROOT / "reports"
 
@@ -45,7 +45,7 @@ def main():
 
     threshold = summary["optimized_threshold"]
 
-    X = build_features(test)
+    X = test.copy()
 
     test["eta_prediction"] = eta_model.predict(X)
 

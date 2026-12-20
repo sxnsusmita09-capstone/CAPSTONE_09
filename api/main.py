@@ -24,7 +24,6 @@ from pydantic import BaseModel, Field, ConfigDict
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from features import build_features
 from restaurant_recommender import ItemRecommender
 from support_assistant import SupportAssistant
 
@@ -195,7 +194,7 @@ def prepare_features(order):
         [order.model_dump()]
     )
 
-    return build_features(frame)
+    return frame
 
 
 # Structured logging and monitoring

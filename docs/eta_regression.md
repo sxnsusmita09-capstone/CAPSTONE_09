@@ -1,4 +1,4 @@
-﻿
+
 # ETA Prediction â€” Regression Modelling
 
 ## 1. Objective
@@ -807,7 +807,7 @@ Lasso Regression was selected as the final ETA model.
 | MAE improvement | 69.587709% |
 | Required MAE improvement | 30% |
 | Hyperparameter configurations | 29 |
-| Serialized pipeline size | 2059 bytes |
+| Serialized pipeline size | 2187 bytes |
 | Maximum permitted size | 25 MB |
 | Serialization verification | Passed |
 
