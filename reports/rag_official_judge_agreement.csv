@@ -1,2 +1,2 @@
-reviewed_cases,human_mean,judge_mean,mean_absolute_difference,agreement_within_one_point_pct,review_source
-8,3.5,3.5,0.0,100.0,Human-reviewed with AI assistance
+﻿"reviewed_cases","human_mean","judge_mean","mean_absolute_difference","agreement_within_one_point_pct","review_source"
+"8","5","5","0","100","Independent human grading"

@@ -1,9 +1,9 @@
-row_id,question,reference_policy,answer,human_accuracy,review_accuracy,review_source
-1,"I never received the paneer roll I paid for, can I get compensated?",Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.,Restaurant partners are paid out every Tuesday for orders completed in the previous week. [ZPOL-RP-09],1,1,Human-reviewed with AI assistance
-2,How long until my cancelled order's money comes back?,An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.,An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days. [ZPOL-RF-02],5,5,Human-reviewed with AI assistance
-3,"The restaurant already started cooking and I cancelled, what do I get back?",An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.,An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days. [ZPOL-RF-02],1,1,Human-reviewed with AI assistance
-4,"My food came 40 minutes later than promised, do I get anything?","If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.","If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet. [ZPOL-DL-01]",5,5,Human-reviewed with AI assistance
-5,The delivery partner is not picking up calls,"If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.","Cash on delivery is not available for orders above INR 3,000. [ZPOL-PY-02]",1,1,Human-reviewed with AI assistance
-6,UPI debited my bank but there is no order in the app,"When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.","When money is debited but the order is not placed, the amount is automatically reversed within 3 working days. [ZPOL-PY-01]",5,5,Human-reviewed with AI assistance
-7,"Can I pay cash for a 4,500 rupee party order?","Cash on delivery is not available for orders above INR 3,000.","Cash on delivery is not available for orders above INR 3,000. [ZPOL-PY-02]",5,5,Human-reviewed with AI assistance
-8,I want all my personal data erased,An account deletion request is completed within 30 days; only invoices required by law are retained.,An account deletion request is completed within 30 days; only invoices required by law are retained. [ZPOL-AC-01],5,5,Human-reviewed with AI assistance
+﻿row_id,human_accuracy,review_accuracy,review_source
+9,5,5,Independent human grading
+10,5,5,Independent human grading
+11,5,5,Independent human grading
+12,5,5,Independent human grading
+13,5,5,Independent human grading
+14,5,5,Independent human grading
+15,5,5,Independent human grading
+16,5,5,Independent human grading

@@ -1345,14 +1345,14 @@ rag_llm_judge_scores.csv               923
 | RAG retrieval Hit@3 | 87.5% |
 | RAG successful cases | 13/16 |
 | RAG component failure analysis | 16 cases evaluated |
-| RAG judge agreement | 100% assisted review agreement |
+| RAG judge agreement | 100% independent review agreement (8 cases) |
 
 ### Verification Limitations
 
 - Docker verification predates the latest Part D corrections.
 - The latest local API regression suite passed all 29 tests.
-- Human-reviewed accuracy scores were AI-assisted.
-- Independent human grading remains outstanding.
+- Independent human grading completed for cases 9-16 before revealing their automated judge scores, as confirmed by the student.
+- Human mean: 5.00/5; judge mean: 5.00/5; mean absolute difference: 0.00; agreement within one point: 100%. Results apply only to the eight reviewed cases.
 - Prompt injection detection recall requires improvement.
 - Near-domain unsupported questions remain challenging.
 - Evaluation uses synthetic data.

@@ -499,8 +499,7 @@ Verification completed on 20 December 2026.
 ### Final Limitations
 
 The project uses synthetic data and deterministic RAG and
-judge implementations. Human accuracy review was AI-assisted
-rather than independent. Docker verification predates the
+judge implementations. Independent human accuracy grading was completed for cases 9-16, with a mean human score of 5.00/5, mean judge score of 5.00/5, mean absolute difference of 0.00 and 100% agreement within one point. Docker verification predates the
 latest Part D corrections, although the latest local API
 regression tests passed.
 

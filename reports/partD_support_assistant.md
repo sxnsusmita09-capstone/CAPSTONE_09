@@ -133,7 +133,7 @@ identical to the judge scores. Therefore, this
 comparison is descriptive and does not constitute
 independent human validation.
 
-Independent student assessment remains outstanding.
+This historical assisted evaluation has been supplemented by independent student accuracy grading of cases 9-16.
 
 Supporting files:
 
@@ -225,17 +225,16 @@ Mean scores across 16 golden questions:
 These scores are heuristic estimates. Perfect groundedness
 and safety scores do not establish production-level reliability.
 
-### Human-Reviewed Accuracy Comparison
+### Independent Human Accuracy Comparison
 
-Eight answers were reviewed with AI assistance and the
-suggested scores were confirmed by the student.
+Eight answers (cases 9-16) were independently graded by the student before viewing their automated judge scores.
 
-- Human-reviewed mean accuracy: 3.50/5
-- Automated judge mean accuracy: 3.50/5
+- Independent human mean accuracy: 5.00/5
+- Automated judge mean accuracy: 5.00/5
 - Mean absolute difference: 0.00
 - Agreement within one point: 100%
 
-This was an assisted review, not independent human grading.
+The student confirmed independent grading. Agreement applies only to the eight selected cases and does not establish perfect judge accuracy across all 16 cases.
 The agreement must therefore be interpreted cautiously.
 
 ### Component Failure Analysis
@@ -278,5 +277,5 @@ The evaluation identifies opportunities to improve retrieval
 ranking, near-domain refusal and prompt injection detection.
 
 The small synthetic evaluation dataset, heuristic judge,
-assisted human review and absence of independent external
+limited independent human review and absence of independent external
 validation limit generalisation to production environments.
