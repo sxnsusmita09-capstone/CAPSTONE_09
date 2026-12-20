@@ -473,7 +473,7 @@ Verification completed on 20 December 2026.
 | Verification | Result |
 |---|---|
 | Local API regression tests | 29/29 passed |
-| Previously recorded Docker tests | 39/39 passed |
+| Fresh-clone Docker tests | 39/39 passed |
 | Dependency verification | PASS |
 | Normal release gate | PASS |
 | Corrupted release gate | Expected FAIL |
@@ -499,9 +499,20 @@ Verification completed on 20 December 2026.
 ### Final Limitations
 
 The project uses synthetic data and deterministic RAG and
-judge implementations. Independent human accuracy grading was completed for cases 9-16, with a mean human score of 5.00/5, mean judge score of 5.00/5, mean absolute difference of 0.00 and 100% agreement within one point. Docker verification predates the
-latest Part D corrections, although the latest local API
-regression tests passed.
+judge implementations. Independent human accuracy grading was completed for cases 9-16, with a mean human score of 5.00/5, mean judge score of 5.00/5, mean absolute difference of 0.00 and 100% agreement within one point. Final verification passed all 29 local API tests and 39 Docker checks from the fresh checkout. Full model retraining from scratch was not independently verified.
 
 The project is an educational prototype and requires further
 validation before production deployment.
+
+
+## Fresh-Clone Reproduction
+
+Use Python 3.12 and a new virtual environment.
+Install the CPU PyTorch dependency first.
+
+    python -m pip install torch==2.16.0+cpu --index-url https://download.pytorch.org/whl/cpu
+    python -m pip install -r requirements.txt
+    python -m pip check
+    python tests/api_checks.py
+
+[Final fresh-clone verification evidence](reports/fresh_clone_verification.json)
